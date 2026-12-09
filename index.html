@@ -1,375 +1,1415 @@
+
+
+1
 <!DOCTYPE html>
+2
 <html lang="en">
+3
 <head>
+4
 <meta charset="UTF-8">
+5
 <meta name="viewport" content="width=device-width, initial-scale=1">
+6
 <title>Career & Scholarship Guidance Portal</title>
-<link rel="stylesheet" href="style.css">
+7
+<style>
+8
+:root{--br:#1f4d3a;--bl:#e6ede6;--tc:#b4532a;--tl:#f4e4d9;--ln:#d8d2c2;--mu:#6b665a;--hd:Georgia,"Times New Roman",serif}
+9
+*{box-sizing:border-box}
+10
+body{margin:0;font:16px/1.55 "Segoe UI",Helvetica,Arial,sans-serif;background:#faf7f0;color:#1d1b16}
+11
+a{color:var(--br)}h1,h2,h3{margin:0 0 .5rem;line-height:1.25;font-family:var(--hd);font-weight:700}h1{font-size:2rem;font-weight:400}h2{font-size:1.35rem}h3{font-size:1.05rem}p{margin:.25rem 0 .75rem}
+12
+.mu{color:var(--mu)}.sm{font-size:.86rem}
+13
+header{position:sticky;top:0;z-index:9;background:#faf7f0;border-bottom:1px solid var(--ink,#1d1b16);display:flex;align-items:center;gap:1rem;padding:.65rem 1.25rem}
+14
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--hd);font-style:italic;font-weight:400;line-height:1.2;text-decoration:none;color:inherit}
+15
+.logo b{display:none}
+16
+.top{display:none;gap:.25rem}
+17
+.top a,.sb a{padding:.45rem .8rem;border-radius:0;text-decoration:none;color:inherit;font-weight:500}
+18
+.top a:hover,.sb a:hover{text-decoration:underline}
+19
+.hi{margin-left:auto;color:var(--mu);font-size:.92rem}
+20
+.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 62px)}
+21
+.sb{background:none;border-right:1px solid var(--ln);padding:1rem .75rem;position:sticky;top:62px;height:calc(100vh - 62px)}
+22
+.sb a{display:block;margin-bottom:.15rem}
+23
+main{padding:1.5rem;max-width:1100px;width:100%;margin:0 auto;align-self:start}
+24
+
+25
+/* pages: only the page in the URL (#id) is shown */
+26
+section{display:none;scroll-margin-top:80px}
+27
+section:target,body:not(:has(section:target)) #home{display:block}
+28
+body:not(:has(section:not(#home):target)) .sb{display:none}
+29
+body:not(:has(section:not(#home):target)) .app{grid-template-columns:1fr}
+30
+body:not(:has(section:not(#home):target)) .top{display:flex}
+31
+body:has(#dashboard:target) .sb [href="#dashboard"],body:has(#quiz:target) .sb [href="#quiz"],body:has(#careers:target) .sb [href="#careers"],body:has(#scholarships:target) .sb [href="#scholarships"],body:has(#colleges:target) .sb [href="#colleges"],body:has(#deadlines:target) .sb [href="#deadlines"],body:has(#profile:target) .sb [href="#profile"]{background:none;color:var(--br);font-weight:700;box-shadow:inset 3px 0 var(--tc);border-radius:0}
+32
+
+33
+/* look */
+34
+.card{background:none;border:0;border-top:1px solid #1d1b16;border-radius:0;padding:.9rem 0 1rem}
+35
+.g{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+36
+.btn{font:inherit;font-weight:500;border:1px solid var(--br);background:none;color:var(--br);padding:.4rem .85rem;border-radius:0;text-decoration:none;display:inline-block;cursor:pointer}
+37
+.btn:hover{background:var(--bl);text-decoration:underline}.p{background:var(--br);color:#fff}.p:hover{background:#143426}.s{padding:.3rem .65rem;font-size:.86rem}
+38
+.tag{display:inline-block;background:none;color:var(--mu);border:1px solid var(--ln);border-radius:0;padding:.05rem .5rem;font-size:.78rem;margin:0 .3rem .3rem 0}
+39
+.t{border-color:var(--br);color:var(--br)}.w{border-color:var(--tc);color:var(--tc)}
+40
+.hero{padding:1.2rem 0 1rem;border-bottom:1px solid #1d1b16}.hero h1{font-size:2.6rem;font-weight:400;font-style:italic}.hero p{max-width:620px;margin:.5rem 0 1rem;font-size:1.08rem}
+41
+.steps{display:block;margin:1rem 0;max-width:680px}
+42
+.step{display:grid;grid-template-columns:2.2rem 1fr;color:inherit;text-decoration:none;border-bottom:1px solid var(--ln);padding:.8rem 0}.step h3{margin:0}.step p{grid-column:2;margin:0}
+43
+a.step:hover h3{text-decoration:underline}
+44
+.n{font:italic 1.4rem var(--hd);color:var(--tc);grid-row:1/3}
+45
+.wel{display:none!important}
+46
+.prog{display:flex;gap:6px;margin:.5rem 0}.prog i{flex:1;height:10px;border-radius:1px;background:var(--ln)}
+47
+.lst{display:flex;flex-direction:column;gap:.8rem}
+48
+.it{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;align-items:start}
+49
+.side{display:grid;gap:.5rem;justify-items:end}
+50
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-bottom:1rem}
+51
+.bar label{font-weight:600;font-size:.92rem}
+52
+select,input[type=reset]{font:inherit;padding:.4rem .6rem;border:1px solid #1d1b16;border-radius:0;background:#faf7f0;color:inherit}
+53
+.opt{position:relative;display:block;background:none;border:1px solid var(--ln);border-radius:0;padding:.8rem 1rem;margin:.5rem 0;cursor:pointer}
+54
+.opt:hover,.opt:has(input:checked){border-color:var(--br);background:var(--bl)}
+55
+.tabs input,.pills input,.sv{display:none}
+56
+.qh,.qin{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+57
+.tabs,.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+58
+.tabs label,.pills label{border:1px solid #1d1b16;border-radius:0;padding:.3rem .8rem;background:none;cursor:pointer;font-weight:500}
+59
+.tabs label:has(input:checked),.pills label:has(input:checked){background:var(--br);border-color:var(--br);color:#fff}
+60
+.notice{border-left:4px solid #b4532a;background:#f7e9dd;padding:.75rem 1rem;border-radius:0;margin-bottom:1rem}
+61
+.info{border-left:4px solid var(--br);background:var(--bl);padding:.6rem 1rem;border-radius:0;margin-bottom:1rem}
+62
+table{width:100%;border-collapse:collapse;background:none}
+63
+th,td{padding:.65rem .7rem;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+64
+th{background:none;border-bottom:1px solid #1d1b16;font-size:.82rem}
+65
+tr:has(option[value=applied]:checked){opacity:.55}
+66
+.tw{overflow-x:auto;padding:0;margin-top:1rem}
+67
+
+68
+/* save buttons (a hidden checkbox + a label) */
+69
+.sv+label::after{content:"☆ Save"}
+70
+.sv:checked+label::after{content:"★ Saved"}
+71
+.sv:checked+label{background:var(--tc);border-color:var(--tc);color:#fff}
+72
+
+73
+/* things that stay hidden until something is chosen */
+74
+.r{display:none}
+75
+body:has(.sv:checked) .none{display:none}
+76
+body:has(#s1:checked) .s1,
+77
+body:has(#s2:checked) .s2,
+78
+body:has(#s3:checked) .s3,
+79
+body:has(#s4:checked) .s4,
+80
+body:has(#s5:checked) .s5,
+81
+body:has(#s6:checked) .s6,
+82
+body:has(#s7:checked) .s7,
+83
+body:has(#s8:checked) .s8,
+84
+body:has(#s9:checked) .s9,
+85
+body:has(#s10:checked) .s10,
+86
+body:has(#s11:checked) .s11,
+87
+body:has(#s12:checked) .s12,
+88
+body:has(#c1:checked) .c1,
+89
+body:has(#c2:checked) .c2,
+90
+body:has(#c3:checked) .c3,
+91
+body:has(#c4:checked) .c4,
+92
+body:has(#c5:checked) .c5,
+93
+body:has(#c6:checked) .c6,
+94
+body:has(#c7:checked) .c7,
+95
+body:has(#c8:checked) .c8,
+96
+body:has(#c9:checked) .c9,
+97
+body:has(#c10:checked) .c10,
+98
+body:has(#c11:checked) .c11,
+99
+body:has(#c12:checked) .c12,
+100
+body:has(#c13:checked) .c13,
+101
+body:has(#c14:checked) .c14,
+102
+body:has(#c15:checked) .c15,
+103
+body:has(#c16:checked) .c16,
+104
+body:has(#c17:checked) .c17,
+105
+body:has(#c18:checked) .c18,
+106
+body:has(#c19:checked) .c19,
+107
+body:has(#c20:checked) .c20,
+108
+body:has(#c21:checked) .c21,
+109
+body:has(#c22:checked) .c22,
+110
+body:has(#c23:checked) .c23,
+111
+body:has(#c24:checked) .c24,
+112
+body:has(#c25:checked) .c25,
+113
+body:has(#c26:checked) .c26,
+114
+body:has(#c27:checked) .c27,
+115
+body:has(#c28:checked) .c28,
+116
+body:has(#c29:checked) .c29,
+117
+body:has(#c30:checked) .c30,
+118
+body:has(#c31:checked) .c31,
+119
+body:has(#c32:checked) .c32,
+120
+body:has(#c33:checked) .c33,
+121
+body:has(#c34:checked) .c34,
+122
+body:has(#c35:checked) .c35,
+123
+body:has(#c36:checked) .c36,
+124
+body:has(#c37:checked) .c37,
+125
+body:has(#c38:checked) .c38,
+126
+body:has(#c39:checked) .c39,
+127
+body:has(#c40:checked) .c40,
+128
+body:has(#m1:checked) .m1,
+129
+body:has(#m2:checked) .m2,
+130
+body:has(#m3:checked) .m3,
+131
+body:has(#m4:checked) .m4,
+132
+body:has(#m5:checked) .m5,
+133
+body:has(#m6:checked) .m6,
+134
+body:has(#m7:checked) .m7,
+135
+body:has(#m8:checked) .m8,
+136
+body:has(#m9:checked) .m9,
+137
+body:has(#m10:checked) .m10,
+138
+body:has(#m11:checked) .m11,
+139
+body:has(#m12:checked) .m12,
+140
+body:has(#m13:checked) .m13,
+141
+body:has(#m14:checked) .m14,
+142
+body:has(#m15:checked) .m15,
+143
+body:has(#m16:checked) .m16,
+144
+body:has(#m17:checked) .m17,
+145
+body:has(#m18:checked) .m18,
+146
+body:has(#m19:checked) .m19,
+147
+body:has(#m20:checked) .m20,
+148
+body:has(#m21:checked) .m21,
+149
+body:has(#m22:checked) .m22,
+150
+body:has(#m23:checked) .m23,
+151
+body:has(#m24:checked) .m24,
+152
+body:has(#m25:checked) .m25,
+153
+body:has(#m26:checked) .m26,
+154
+body:has(#m27:checked) .m27,
+155
+body:has(#m28:checked) .m28,
+156
+body:has(#m29:checked) .m29,
+157
+body:has(#m30:checked) .m30,
+158
+body:has(#m31:checked) .m31,
+159
+body:has(#m32:checked) .m32,
+160
+body:has(#m33:checked) .m33,
+161
+body:has(#m34:checked) .m34,
+162
+body:has(#m35:checked) .m35,
+163
+body:has(#m36:checked) .m36,
+164
+body:has(#m37:checked) .m37,
+165
+body:has(#m38:checked) .m38,
+166
+body:has(#m39:checked) .m39,
+167
+body:has(#m40:checked) .m40,
+168
+body:has(.cmp:checked) .cph,
+169
+body:has(#match:checked):not(:has(.pf:checked)) .warn{display:revert}
+170
+body:has(.pf:checked) #g1,body:has(.opt input:checked) #g2,body:has(.sv:checked) #g3{background:var(--br)}
+171
+
+172
+/* deadline tabs */
+173
+body:has(#t-c:checked) .sh,body:has(#t-s:checked) .cl{display:none!important}
+174
+
+175
+/* scholarship filters: sort, field, "match my profile" */
+176
+body:has(#ss option[value=az]:checked) .sc{order:var(--a)}
+177
+body:has(#match:checked) .sc{display:none}
+178
+body:has(#match:checked):not(:has(.pf:checked)) .sc,body:has(#match:checked):has(.pf:checked) .sc.any,
+179
+body:has(#match:checked):has(#p-stem:checked) .sc.stem,body:has(#match:checked):has(#p-bus:checked) .sc.bus,body:has(#match:checked):has(#p-arts:checked) .sc.arts,body:has(#match:checked):has(#p-health:checked) .sc.health,body:has(#match:checked):has(#p-soc:checked) .sc.soc,body:has(#match:checked):has(#p-edu:checked) .sc.edu{display:grid}
+180
+body:has(#match:checked):has(.pf:checked):not(:has(#p-need:checked)) .sc.need{display:none!important}
+181
+body:has(#sf option[value=stem]:checked) .sc:not(.stem):not(.any),body:has(#cf option[value=stem]:checked) .co:not(.stem){display:none!important}
+182
+body:has(#sf option[value=bus]:checked) .sc:not(.bus):not(.any),body:has(#cf option[value=bus]:checked) .co:not(.bus){display:none!important}
+183
+body:has(#sf option[value=arts]:checked) .sc:not(.arts):not(.any),body:has(#cf option[value=arts]:checked) .co:not(.arts){display:none!important}
+184
+body:has(#sf option[value=health]:checked) .sc:not(.health):not(.any),body:has(#cf option[value=health]:checked) .co:not(.health){display:none!important}
+185
+body:has(#sf option[value=soc]:checked) .sc:not(.soc):not(.any),body:has(#cf option[value=soc]:checked) .co:not(.soc){display:none!important}
+186
+body:has(#sf option[value=edu]:checked) .sc:not(.edu):not(.any),body:has(#cf option[value=edu]:checked) .co:not(.edu){display:none!important}
+187
+
+188
+/* college filters: location, type */
+189
+body:has(#cc option[value=Australia]:checked) .co:not(.Australia),
+190
+body:has(#cc option[value=Canada]:checked) .co:not(.Canada),
+191
+body:has(#cc option[value=India]:checked) .co:not(.India),
+192
+body:has(#cc option[value=Singapore]:checked) .co:not(.Singapore),
+193
+body:has(#cc option[value=UK]:checked) .co:not(.UK),
+194
+body:has(#cc option[value=USA]:checked) .co:not(.USA),
+195
+body:has(#ct option[value=Public]:checked) .co:not(.Public),
+196
+body:has(#ct option[value=Private]:checked) .co:not(.Private){display:none!important}
+197
+
+198
+/* profile form */
+199
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.25rem}
+200
+.fi{font:inherit;width:100%;padding:.45rem .6rem;border:0;border-bottom:1px solid #1d1b16;border-radius:0;background:#fffdf8;color:inherit}
+201
+
+202
+/* quiz */
+203
+.qc{position:absolute;left:-9999px;visibility:hidden;height:0;overflow:hidden}
+204
+.opts{margin:1rem 0}
+205
+.how{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.how div{flex:1 1 150px;background:var(--bl);border-radius:4px;padding:.75rem}
+206
+.bar-row{display:grid;grid-template-columns:130px 1fr 28px;gap:.6rem;align-items:center;margin:.35rem 0;font-size:.92rem}
+207
+.progress{height:10px;border-radius:2px;background:var(--ln);overflow:hidden;display:flex}
+208
+.progress>span{display:block;height:100%;background:var(--br);border-radius:2px}
+209
+.progress>i{display:none;flex:0 0 12.5%;height:100%;background:var(--br)}
+210
+body:has(#qstart:checked) .qintro{display:none}
+211
+body:has(#qstart:checked):not(:has(input[name=q1]:checked)) .qc.q1{position:static;visibility:visible;height:auto;overflow:visible}
+212
+body:has(input[name=q1]:checked):not(:has(input[name=q2]:checked)) .qc.q2{position:static;visibility:visible;height:auto;overflow:visible}
+213
+body:has(input[name=q2]:checked):not(:has(input[name=q3]:checked)) .qc.q3{position:static;visibility:visible;height:auto;overflow:visible}
+214
+body:has(input[name=q3]:checked):not(:has(input[name=q4]:checked)) .qc.q4{position:static;visibility:visible;height:auto;overflow:visible}
+215
+body:has(input[name=q4]:checked):not(:has(input[name=q5]:checked)) .qc.q5{position:static;visibility:visible;height:auto;overflow:visible}
+216
+body:has(input[name=q5]:checked):not(:has(input[name=q6]:checked)) .qc.q6{position:static;visibility:visible;height:auto;overflow:visible}
+217
+body:has(input[name=q6]:checked):not(:has(input[name=q7]:checked)) .qc.q7{position:static;visibility:visible;height:auto;overflow:visible}
+218
+body:has(input[name=q7]:checked):not(:has(input[name=q8]:checked)) .qc.q8{position:static;visibility:visible;height:auto;overflow:visible}
+219
+body:has(input[name=q1].R:checked) .sgR.q1,
+220
+body:has(input[name=q3].R:checked) .sgR.q3,
+221
+body:has(input[name=q4].R:checked) .sgR.q4,
+222
+body:has(input[name=q6].R:checked) .sgR.q6,
+223
+body:has(input[name=q8].R:checked) .sgR.q8,
+224
+body:has(input[name=q1].I:checked) .sgI.q1,
+225
+body:has(input[name=q2].I:checked) .sgI.q2,
+226
+body:has(input[name=q4].I:checked) .sgI.q4,
+227
+body:has(input[name=q5].I:checked) .sgI.q5,
+228
+body:has(input[name=q7].I:checked) .sgI.q7,
+229
+body:has(input[name=q8].I:checked) .sgI.q8,
+230
+body:has(input[name=q1].A:checked) .sgA.q1,
+231
+body:has(input[name=q2].A:checked) .sgA.q2,
+232
+body:has(input[name=q4].A:checked) .sgA.q4,
+233
+body:has(input[name=q5].A:checked) .sgA.q5,
+234
+body:has(input[name=q6].A:checked) .sgA.q6,
+235
+body:has(input[name=q8].A:checked) .sgA.q8,
+236
+body:has(input[name=q1].S:checked) .sgS.q1,
+237
+body:has(input[name=q3].S:checked) .sgS.q3,
+238
+body:has(input[name=q4].S:checked) .sgS.q4,
+239
+body:has(input[name=q5].S:checked) .sgS.q5,
+240
+body:has(input[name=q7].S:checked) .sgS.q7,
+241
+body:has(input[name=q2].E:checked) .sgE.q2,
+242
+body:has(input[name=q3].E:checked) .sgE.q3,
+243
+body:has(input[name=q5].E:checked) .sgE.q5,
+244
+body:has(input[name=q6].E:checked) .sgE.q6,
+245
+body:has(input[name=q7].E:checked) .sgE.q7,
+246
+body:has(input[name=q2].C:checked) .sgC.q2,
+247
+body:has(input[name=q3].C:checked) .sgC.q3,
+248
+body:has(input[name=q6].C:checked) .sgC.q6,
+249
+body:has(input[name=q7].C:checked) .sgC.q7,
+250
+body:has(input[name=q8].C:checked) .sgC.q8{display:block}
+251
+body:has(input[name=q1].R:checked):has(input[name=q3].R:checked) .tR,
+252
+body:has(input[name=q1].R:checked):has(input[name=q4].R:checked) .tR,
+253
+body:has(input[name=q1].R:checked):has(input[name=q6].R:checked) .tR,
+254
+body:has(input[name=q1].R:checked):has(input[name=q8].R:checked) .tR,
+255
+body:has(input[name=q3].R:checked):has(input[name=q4].R:checked) .tR,
+256
+body:has(input[name=q3].R:checked):has(input[name=q6].R:checked) .tR,
+257
+body:has(input[name=q3].R:checked):has(input[name=q8].R:checked) .tR,
+258
+body:has(input[name=q4].R:checked):has(input[name=q6].R:checked) .tR,
+259
+body:has(input[name=q4].R:checked):has(input[name=q8].R:checked) .tR,
+260
+body:has(input[name=q6].R:checked):has(input[name=q8].R:checked) .tR,
+261
+body:has(input[name=q1].I:checked):has(input[name=q2].I:checked) .tI,
+262
+body:has(input[name=q1].I:checked):has(input[name=q4].I:checked) .tI,
+263
+body:has(input[name=q1].I:checked):has(input[name=q5].I:checked) .tI,
+264
+body:has(input[name=q1].I:checked):has(input[name=q7].I:checked) .tI,
+265
+body:has(input[name=q1].I:checked):has(input[name=q8].I:checked) .tI,
+266
+body:has(input[name=q2].I:checked):has(input[name=q4].I:checked) .tI,
+267
+body:has(input[name=q2].I:checked):has(input[name=q5].I:checked) .tI,
+268
+body:has(input[name=q2].I:checked):has(input[name=q7].I:checked) .tI,
+269
+body:has(input[name=q2].I:checked):has(input[name=q8].I:checked) .tI,
+270
+body:has(input[name=q4].I:checked):has(input[name=q5].I:checked) .tI,
+271
+body:has(input[name=q4].I:checked):has(input[name=q7].I:checked) .tI,
+272
+body:has(input[name=q4].I:checked):has(input[name=q8].I:checked) .tI,
+273
+body:has(input[name=q5].I:checked):has(input[name=q7].I:checked) .tI,
+274
+body:has(input[name=q5].I:checked):has(input[name=q8].I:checked) .tI,
+275
+body:has(input[name=q7].I:checked):has(input[name=q8].I:checked) .tI,
+276
+body:has(input[name=q1].A:checked):has(input[name=q2].A:checked) .tA,
+277
+body:has(input[name=q1].A:checked):has(input[name=q4].A:checked) .tA,
+278
+body:has(input[name=q1].A:checked):has(input[name=q5].A:checked) .tA,
+279
+body:has(input[name=q1].A:checked):has(input[name=q6].A:checked) .tA,
+280
+body:has(input[name=q1].A:checked):has(input[name=q8].A:checked) .tA,
+281
+body:has(input[name=q2].A:checked):has(input[name=q4].A:checked) .tA,
+282
+body:has(input[name=q2].A:checked):has(input[name=q5].A:checked) .tA,
+283
+body:has(input[name=q2].A:checked):has(input[name=q6].A:checked) .tA,
+284
+body:has(input[name=q2].A:checked):has(input[name=q8].A:checked) .tA,
+285
+body:has(input[name=q4].A:checked):has(input[name=q5].A:checked) .tA,
+286
+body:has(input[name=q4].A:checked):has(input[name=q6].A:checked) .tA,
+287
+body:has(input[name=q4].A:checked):has(input[name=q8].A:checked) .tA,
+288
+body:has(input[name=q5].A:checked):has(input[name=q6].A:checked) .tA,
+289
+body:has(input[name=q5].A:checked):has(input[name=q8].A:checked) .tA,
+290
+body:has(input[name=q6].A:checked):has(input[name=q8].A:checked) .tA,
+291
+body:has(input[name=q1].S:checked):has(input[name=q3].S:checked) .tS,
+292
+body:has(input[name=q1].S:checked):has(input[name=q4].S:checked) .tS,
+293
+body:has(input[name=q1].S:checked):has(input[name=q5].S:checked) .tS,
+294
+body:has(input[name=q1].S:checked):has(input[name=q7].S:checked) .tS,
+295
+body:has(input[name=q3].S:checked):has(input[name=q4].S:checked) .tS,
+296
+body:has(input[name=q3].S:checked):has(input[name=q5].S:checked) .tS,
+297
+body:has(input[name=q3].S:checked):has(input[name=q7].S:checked) .tS,
+298
+body:has(input[name=q4].S:checked):has(input[name=q5].S:checked) .tS,
+299
+body:has(input[name=q4].S:checked):has(input[name=q7].S:checked) .tS,
+300
+body:has(input[name=q5].S:checked):has(input[name=q7].S:checked) .tS,
+301
+body:has(input[name=q2].E:checked):has(input[name=q3].E:checked) .tE,
+302
+body:has(input[name=q2].E:checked):has(input[name=q5].E:checked) .tE,
+303
+body:has(input[name=q2].E:checked):has(input[name=q6].E:checked) .tE,
+304
+body:has(input[name=q2].E:checked):has(input[name=q7].E:checked) .tE,
+305
+body:has(input[name=q3].E:checked):has(input[name=q5].E:checked) .tE,
+306
+body:has(input[name=q3].E:checked):has(input[name=q6].E:checked) .tE,
+307
+body:has(input[name=q3].E:checked):has(input[name=q7].E:checked) .tE,
+308
+body:has(input[name=q5].E:checked):has(input[name=q6].E:checked) .tE,
+309
+body:has(input[name=q5].E:checked):has(input[name=q7].E:checked) .tE,
+310
+body:has(input[name=q6].E:checked):has(input[name=q7].E:checked) .tE,
+311
+body:has(input[name=q2].C:checked):has(input[name=q3].C:checked) .tC,
+312
+body:has(input[name=q2].C:checked):has(input[name=q6].C:checked) .tC,
+313
+body:has(input[name=q2].C:checked):has(input[name=q7].C:checked) .tC,
+314
+body:has(input[name=q2].C:checked):has(input[name=q8].C:checked) .tC,
+315
+body:has(input[name=q3].C:checked):has(input[name=q6].C:checked) .tC,
+316
+body:has(input[name=q3].C:checked):has(input[name=q7].C:checked) .tC,
+317
+body:has(input[name=q3].C:checked):has(input[name=q8].C:checked) .tC,
+318
+body:has(input[name=q6].C:checked):has(input[name=q7].C:checked) .tC,
+319
+body:has(input[name=q6].C:checked):has(input[name=q8].C:checked) .tC,
+320
+body:has(input[name=q7].C:checked):has(input[name=q8].C:checked) .tC,
+321
+body:has(input[name=q8]:checked) .qres{display:block}
+322
+#quiz{counter-reset:R 0 I 0 A 0 S 0 E 0 C 0}
+323
+#quiz input.R:checked{counter-increment:R}
+324
+#quiz input.I:checked{counter-increment:I}
+325
+#quiz input.A:checked{counter-increment:A}
+326
+#quiz input.S:checked{counter-increment:S}
+327
+#quiz input.E:checked{counter-increment:E}
+328
+#quiz input.C:checked{counter-increment:C}
+329
+.scR::after{content:counter(R)}
+330
+.scI::after{content:counter(I)}
+331
+.scA::after{content:counter(A)}
+332
+.scS::after{content:counter(S)}
+333
+.scE::after{content:counter(E)}
+334
+.scC::after{content:counter(C)}
+335
+
+336
+@media(max-width:980px){.steps{grid-template-columns:1fr 1fr}.wel{display:none!important}}
+337
+@media(max-width:820px){.app{grid-template-columns:1fr}.sb{position:static;height:auto;display:flex;overflow-x:auto;border:0;border-bottom:1px solid var(--ln)}.sb a{white-space:nowrap}.logo span{display:none}.it{grid-template-columns:1fr}main{padding:1rem}}
+338
+</style>
+339
 </head>
+340
 <body>
+341
 
+342
 <header>
+343
   <a class="logo" href="#home"><b>CS</b><span>Career &amp; Scholarship<br>Guidance Portal</span></a>
+344
   <nav class="top"><a href="#home">Home</a><a href="#careers">Careers</a><a href="#scholarships">Scholarships</a><a href="#deadlines">Deadlines</a></nav>
+345
   <span class="hi">Student</span>
+346
 </header>
+347
 
+348
 <div class="app">
+349
 <nav class="sb">
+350
   <a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#quiz">Career Quiz</a><a href="#careers">Careers</a>
+351
   <a href="#scholarships">Scholarships</a><a href="#colleges">College Search</a><a href="#deadlines">Deadlines</a><a href="#profile">My Profile</a>
+352
 </nav>
+353
 
+354
 <main>
+355
 
+356
 <!-- HOME -->
+357
 <section id="home">
+358
   <div class="hero">
+359
     <h1>Find your future, all in one place</h1>
+360
     <p>Careers, scholarships, colleges and deadlines for students aged 15 to 18, on one website. Fill in your profile once and use it everywhere.</p>
+361
     <a class="btn p" href="#profile">Fill in your profile</a>
+362
   </div>
+363
   <h2 style="margin-top:1.5rem">Where to start</h2>
+364
   <div class="steps">
+365
     <a class="step" href="#quiz"><div class="n">1</div><h3>Careers</h3><p class="mu sm">Take the career quiz and explore careers that match your strengths.</p></a>
+366
     <a class="step" href="#scholarships"><div class="n">2</div><h3>Scholarships</h3><p class="mu sm">See scholarships you may be eligible for.</p></a>
+367
     <a class="step" href="#colleges"><div class="n">3</div><h3>Colleges</h3><p class="mu sm">Search, filter and compare colleges by location, subject and type.</p></a>
+368
     <a class="step" href="#deadlines"><div class="n">4</div><h3>Deadlines</h3><p class="mu sm">Never miss a date: all saved deadlines in one list.</p></a>
+369
   </div>
+370
 </section>
+371
 
+372
 <!-- DASHBOARD -->
+373
 <section id="dashboard">
+374
   <h1>Welcome back, Student!</h1>
+375
   <p class="mu">Your dashboard gives quick access to everything in the portal.</p>
+376
   <div class="card" style="margin-bottom:1rem"><b>Profile progress</b>
+377
     <div class="prog"><i id="g1"></i><i id="g2"></i><i id="g3"></i></div>
+378
     <span class="mu sm">Choose interests · Take the quiz · Save a deadline</span></div>
+379
   <div class="g">
+380
     <div class="card"><h3>Career Quiz</h3><p class="mu">Answer 8 quick questions to discover careers that may suit you.</p><a class="btn p" href="#quiz">Take Quiz</a></div>
+381
     <div class="card"><h3>Scholarships</h3><p class="mu">Browse open scholarships and see every deadline.</p><a class="btn p" href="#scholarships">View Scholarships</a></div>
+382
     <div class="card"><h3>College Search</h3><p class="mu">Filter by location, subject and type, then compare colleges.</p><a class="btn p" href="#colleges">Search</a></div>
+383
     <div class="card"><h3>Upcoming Deadlines</h3>
+384
       <p class="mu none">Nothing saved yet. Save a scholarship or college to track its deadline.</p>
+385
       <ul style="padding-left:1.1rem">
+386
         <li class="r c1">University of British Columbia (UBC) — <b>15 Nov 2026</b></li>
+387
         <li class="r s1">UBC International Scholars Program — <b>25 Nov 2026</b></li>
+388
         <li class="r c2">The University of Melbourne — <b>30 Nov 2026</b></li>
+389
         <li class="r c3">Monash University — <b>Late Nov 2026</b></li>
+390
         <li class="r c4">The University of Queensland (UQ) — <b>30 Nov 2026</b></li>
+391
         <li class="r c5">University of California, Berkeley — <b>30 Nov 2026</b></li>
+392
         <li class="r s2">PM-USP Central Sector Scheme of Scholarship (CSSS) — <b>30 Nov 2026</b></li>
+393
         <li class="r s3">Melbourne International Undergraduate Scholarship — <b>30 Nov 2026</b></li>
+394
         <li class="r s4">Singapore International Graduate Award (SINGA) — <b>1 Dec 2026</b></li>
+395
         <li class="r c6">FLAME University — <b>Early Dec 2026 (Cycle 1)</b></li>
+396
         <li class="r c7">The University of Sydney — <b>Dec 2026 – Jan 2027</b></li>
+397
         <li class="r c8">Australian National University (ANU) — <b>15 Dec 2026</b></li>
+398
         <li class="r c9">Massachusetts Institute of Technology (MIT) — <b>1 Jan 2027</b></li>
+399
         <li class="r c10">Harvard University — <b>1 Jan 2027</b></li>
+400
         <li class="r c11">Columbia University — <b>1 Jan 2027</b></li>
+401
         <li class="r c12">Stanford University — <b>5 Jan 2027</b></li>
+402
         <li class="r s5">Warwick Undergraduate Global Excellence Scholarship — <b>13 Jan 2027</b></li>
+403
         <li class="r c13">University of Toronto — <b>15 Jan 2027</b></li>
+404
         <li class="r c14">McGill University — <b>15 Jan 2027</b></li>
+405
         <li class="r c15">McMaster University — <b>15 Jan 2027</b></li>
+406
         <li class="r c16">University of Waterloo — <b>15 Jan 2027</b></li>
+407
         <li class="r c17">Western University — <b>15 Jan 2027</b></li>
+408
         <li class="r c18">Nanyang Technological University (NTU) — <b>Mid-Jan to mid-Mar 2027</b></li>
+409
         <li class="r c19">Imperial College London — <b>29 Jan 2027</b></li>
+410
         <li class="r c20">University College London (UCL) — <b>29 Jan 2027</b></li>
+411
         <li class="r c21">The University of Edinburgh — <b>29 Jan 2027</b></li>
+412
         <li class="r c22">London School of Economics (LSE) — <b>29 Jan 2027</b></li>
+413
         <li class="r c23">UNSW Sydney — <b>Rolling (Term 1: Feb 2027)</b></li>
+414
         <li class="r c24">University of Michigan — <b>1 Feb 2027</b></li>
+415
         <li class="r s6">Harvard University Need-Based Financial Aid (International) — <b>1 Feb 2027</b></li>
+416
         <li class="r c25">National University of Singapore (NUS) — <b>Mid-Feb to mid-Mar 2027</b></li>
+417
         <li class="r c26">University of Alberta — <b>1 Mar 2027</b></li>
+418
         <li class="r c27">University of Calgary — <b>1 Mar 2027</b></li>
+419
         <li class="r c28">Singapore University of Technology and Design (SUTD) — <b>2–19 Mar 2027</b></li>
+420
         <li class="r c29">Singapore Institute of Technology (SIT) — <b>Mid-Mar 2027</b></li>
+421
         <li class="r c30">Singapore University of Social Sciences (SUSS) — <b>Mid-Mar 2027</b></li>
+422
         <li class="r c31">Singapore Management University (SMU) — <b>19 Mar 2027</b></li>
+423
         <li class="r s7">NUS Science &amp; Technology Undergraduate Scholarship — <b>19 Mar 2027</b></li>
+424
         <li class="r c32">Indian Institute of Science (IISc Bangalore) — <b>31 Mar 2027</b></li>
+425
         <li class="r c33">Indian Institute of Technology Bombay (IIT Bombay) — <b>Mid-Apr to May 2027</b></li>
+426
         <li class="r c34">Indian Institute of Technology Delhi (IIT Delhi) — <b>Late Apr 2027</b></li>
+427
         <li class="r s8">Australia Awards Scholarships — <b>30 Apr 2027</b></li>
+428
         <li class="r c35">University of Ottawa — <b>1 May 2027</b></li>
+429
         <li class="r s9">Fulbright-Nehru Master’s Fellowships — <b>Mid-May 2027</b></li>
+430
         <li class="r c36">University of Delhi — <b>31 May 2027</b></li>
+431
         <li class="r c37">BITS Pilani — <b>15 Jun 2027</b></li>
+432
         <li class="r c38">O.P. Jindal Global University — <b>30 Jun 2027</b></li>
+433
         <li class="r s10">Reliance Foundation Undergraduate Scholarship — <b>Closed (next: Aug 2027)</b></li>
+434
         <li class="r s11">Chevening Scholarships — <b>Closed (next: Aug 2027)</b></li>
+435
         <li class="r c39">University of Oxford — <b>15 Oct 2027 (next round)</b></li>
+436
         <li class="r c40">University of Cambridge — <b>15 Oct 2027 (next round)</b></li>
+437
         <li class="r s12">Lester B. Pearson International Student Scholarship — <b>Closed (next annual cycle)</b></li>
+438
       </ul>
+439
       <a class="btn" href="#deadlines">View All</a></div>
+440
   </div>
+441
 </section>
+442
 
+443
 <!-- CAREER QUIZ -->
+444
 <section id="quiz">
+445
   <h1>Career Quiz</h1>
+446
   <p class="mu">Find out which kinds of careers may suit you.</p>
+447
   <form id="quizform">
+448
   <input type="checkbox" id="qstart" class="qh" tabindex="-1" aria-hidden="true">
+449
   <div class="card qintro">
+450
     <h3>How the quiz works</h3>
+451
     <div class="how">
+452
       <div><strong>1. Answer</strong><br><span class="sm">8 short questions, one tap each.</span></div>
+453
       <div><strong>2. Get your result</strong><br><span class="sm">See how you score on six interest types.</span></div>
+454
       <div><strong>3. Explore</strong><br><span class="sm">Get career ideas, IB subjects and matching scholarships.</span></div>
+455
     </div>
+456
     <p class="sm mu">It takes about 2 minutes. Answer as you really are, not as you wish you were, so the result is more useful.</p>
+457
     <label for="qstart" class="btn p">Start Quiz</label>
+458
   </div>
+459
   <div class="card qc q1"><div class="small mu" style="margin-bottom:.4rem">Question 1 of 8</div><div class="progress"><span style="width:0%"></span></div><h2 style="margin-top:1rem">It is a free weekend. What sounds best?</h2><div class="opts"><label class="opt"><input type="radio" name="q1" class="qin R">Building or fixing something</label><label class="opt"><input type="radio" name="q1" class="qin I">Reading or experimenting to learn something new</label><label class="opt"><input type="radio" name="q1" class="qin A">Drawing, writing or making music</label><label class="opt"><input type="radio" name="q1" class="qin S">Helping a friend or volunteering</label></div><input type="reset" class="btn s" value="Cancel"></div>
+460
   <div class="card qc q2"><div class="small mu" style="margin-bottom:.4rem">Question 2 of 8</div><div class="progress"><span style="width:12.5%"></span></div><h2 style="margin-top:1rem">In a group project, which role do you naturally take?</h2><div class="opts"><label class="opt"><input type="radio" name="q2" class="qin E">Leading the team and pitching the idea</label><label class="opt"><input type="radio" name="q2" class="qin C">Organising the timeline and checking details</label><label class="opt"><input type="radio" name="q2" class="qin I">Researching and finding the facts</label><label class="opt"><input type="radio" name="q2" class="qin A">Designing how it looks</label></div><input type="reset" class="btn s" value="Cancel"></div>
+461
   <div class="card qc q3"><div class="small mu" style="margin-bottom:.4rem">Question 3 of 8</div><div class="progress"><span style="width:25%"></span></div><h2 style="margin-top:1rem">Which IB subject would you enjoy most?</h2><div class="opts"><label class="opt"><input type="radio" name="q3" class="qin R">Physics or Design Technology</label><label class="opt"><input type="radio" name="q3" class="qin S">Psychology or Global Politics</label><label class="opt"><input type="radio" name="q3" class="qin E">Business Management</label><label class="opt"><input type="radio" name="q3" class="qin C">Maths or Economics</label></div><input type="reset" class="btn s" value="Cancel"></div>
+462
   <div class="card qc q4"><div class="small mu" style="margin-bottom:.4rem">Question 4 of 8</div><div class="progress"><span style="width:37.5%"></span></div><h2 style="margin-top:1rem">Where would you most like to work?</h2><div class="opts"><label class="opt"><input type="radio" name="q4" class="qin R">Outdoors or in a workshop</label><label class="opt"><input type="radio" name="q4" class="qin I">A lab or research centre</label><label class="opt"><input type="radio" name="q4" class="qin A">A creative studio</label><label class="opt"><input type="radio" name="q4" class="qin S">A school, clinic or community centre</label></div><input type="reset" class="btn s" value="Cancel"></div>
+463
   <div class="card qc q5"><div class="small mu" style="margin-bottom:.4rem">Question 5 of 8</div><div class="progress"><span style="width:50%"></span></div><h2 style="margin-top:1rem">What are you proudest of?</h2><div class="opts"><label class="opt"><input type="radio" name="q5" class="qin I">Solving a really hard problem</label><label class="opt"><input type="radio" name="q5" class="qin A">Making something original</label><label class="opt"><input type="radio" name="q5" class="qin E">Leading a team to success</label><label class="opt"><input type="radio" name="q5" class="qin S">Helping someone improve</label></div><input type="reset" class="btn s" value="Cancel"></div>
+464
   <div class="card qc q6"><div class="small mu" style="margin-bottom:.4rem">Question 6 of 8</div><div class="progress"><span style="width:62.5%"></span></div><h2 style="margin-top:1rem">Which way of working do you prefer?</h2><div class="opts"><label class="opt"><input type="radio" name="q6" class="qin C">Clear steps and deadlines</label><label class="opt"><input type="radio" name="q6" class="qin A">Open-ended freedom</label><label class="opt"><input type="radio" name="q6" class="qin R">Practical tools and machines</label><label class="opt"><input type="radio" name="q6" class="qin E">Talking to people and persuading them</label></div><input type="reset" class="btn s" value="Cancel"></div>
+465
   <div class="card qc q7"><div class="small mu" style="margin-bottom:.4rem">Question 7 of 8</div><div class="progress"><span style="width:75%"></span></div><h2 style="margin-top:1rem">Friends would describe you as...</h2><div class="opts"><label class="opt"><input type="radio" name="q7" class="qin C">Reliable and detail-oriented</label><label class="opt"><input type="radio" name="q7" class="qin I">Curious</label><label class="opt"><input type="radio" name="q7" class="qin S">Caring</label><label class="opt"><input type="radio" name="q7" class="qin E">A natural leader</label></div><input type="reset" class="btn s" value="Cancel"></div>
+466
   <div class="card qc q8"><div class="small mu" style="margin-bottom:.4rem">Question 8 of 8</div><div class="progress"><span style="width:87.5%"></span></div><h2 style="margin-top:1rem">Which task would you pick?</h2><div class="opts"><label class="opt"><input type="radio" name="q8" class="qin R">Fix a broken gadget</label><label class="opt"><input type="radio" name="q8" class="qin I">Find a pattern in some data</label><label class="opt"><input type="radio" name="q8" class="qin C">Plan the budget for an event</label><label class="opt"><input type="radio" name="q8" class="qin A">Write a short story</label></div><input type="reset" class="btn s" value="Cancel"></div>
+467
   <div class="r qres">
+468
     <h2>Your career quiz result</h2>
+469
     <div class="g">
+470
       <div class="card"><h3>Your interest profile</h3><div class="bar-row"><span>The Builder</span><div class="progress"><i class="sgR q1"></i><i class="sgR q3"></i><i class="sgR q4"></i><i class="sgR q6"></i><i class="sgR q8"></i></div><strong class="scR"></strong></div><div class="bar-row"><span>The Thinker</span><div class="progress"><i class="sgI q1"></i><i class="sgI q2"></i><i class="sgI q4"></i><i class="sgI q5"></i><i class="sgI q7"></i><i class="sgI q8"></i></div><strong class="scI"></strong></div><div class="bar-row"><span>The Creator</span><div class="progress"><i class="sgA q1"></i><i class="sgA q2"></i><i class="sgA q4"></i><i class="sgA q5"></i><i class="sgA q6"></i><i class="sgA q8"></i></div><strong class="scA"></strong></div><div class="bar-row"><span>The Helper</span><div class="progress"><i class="sgS q1"></i><i class="sgS q3"></i><i class="sgS q4"></i><i class="sgS q5"></i><i class="sgS q7"></i></div><strong class="scS"></strong></div><div class="bar-row"><span>The Leader</span><div class="progress"><i class="sgE q2"></i><i class="sgE q3"></i><i class="sgE q5"></i><i class="sgE q6"></i><i class="sgE q7"></i></div><strong class="scE"></strong></div><div class="bar-row"><span>The Organiser</span><div class="progress"><i class="sgC q2"></i><i class="sgC q3"></i><i class="sgC q6"></i><i class="sgC q7"></i><i class="sgC q8"></i></div><strong class="scC"></strong></div>
+471
         <p class="mu sm" style="margin-top:.75rem">This result is based on your own answers, so it is a starting point, not a fixed label. Try the Careers page and talk to a counsellor too.</p></div>
+472
       <div class="card"><h3>Careers to consider</h3><p class="mu sm">Every type where you scored 2 or more out of 8.</p><div class="r tR"><h3 style="margin-top:.6rem">The Builder</h3><p class="small mu">You like practical, hands-on work and seeing real results.</p><div><span class="tag t">Mechanical engineer</span><span class="tag t">Civil engineer</span><span class="tag t">Pilot</span><span class="tag t">Robotics technician</span></div><p class="small"><b>IB subjects:</b> Physics, Design Technology, Maths</p></div><div class="r tI"><h3 style="margin-top:.6rem">The Thinker</h3><p class="small mu">You are curious and enjoy research and solving difficult problems.</p><div><span class="tag t">Data scientist</span><span class="tag t">Doctor</span><span class="tag t">Software engineer</span><span class="tag t">Researcher</span></div><p class="small"><b>IB subjects:</b> Biology, Chemistry, Maths, Computer Science</p></div><div class="r tA"><h3 style="margin-top:.6rem">The Creator</h3><p class="small mu">You value originality and like open-ended work.</p><div><span class="tag t">UX designer</span><span class="tag t">Architect</span><span class="tag t">Filmmaker</span><span class="tag t">Journalist</span></div><p class="small"><b>IB subjects:</b> Visual Arts, English, Film, Design Technology</p></div><div class="r tS"><h3 style="margin-top:.6rem">The Helper</h3><p class="small mu">You enjoy supporting, teaching and working with people.</p><div><span class="tag t">Teacher</span><span class="tag t">Psychologist</span><span class="tag t">Nurse</span><span class="tag t">Social worker</span></div><p class="small"><b>IB subjects:</b> Psychology, Global Politics, Biology</p></div><div class="r tE"><h3 style="margin-top:.6rem">The Leader</h3><p class="small mu">You like to persuade, take initiative and lead projects.</p><div><span class="tag t">Entrepreneur</span><span class="tag t">Marketing manager</span><span class="tag t">Lawyer</span><span class="tag t">Consultant</span></div><p class="small"><b>IB subjects:</b> Business Management, Economics, History</p></div><div class="r tC"><h3 style="margin-top:.6rem">The Organiser</h3><p class="small mu">You like structure, accuracy and keeping things on schedule.</p><div><span class="tag t">Accountant</span><span class="tag t">Financial analyst</span><span class="tag t">Operations manager</span><span class="tag t">Actuary</span></div><p class="small"><b>IB subjects:</b> Maths, Economics, Business Management</p></div></div>
+473
     </div>
+474
     <div class="card" style="margin-top:1rem"><h3>What next?</h3>
+475
       <div style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn p" href="#scholarships">See scholarships</a><a class="btn" href="#colleges">Find colleges</a><a class="btn" href="#careers">Explore all careers</a><input type="reset" class="btn" value="Retake quiz"></div></div>
+476
   </div>
+477
   </form>
+478
 </section>
+479
 
+480
 <!-- CAREERS -->
+481
 <section id="careers">
+482
   <h1>Career Information</h1>
+483
   <p class="mu">Six interest types, with example careers, helpful IB subjects and college majors. <a href="#quiz">Take the quiz</a> to see which fit you.</p>
+484
   <div class="g">
+485
     <div class="card"><h3>The Builder</h3><p class="mu sm">You like practical, hands-on work and seeing real results.</p><span class="tag">Mechanical engineer</span><span class="tag">Civil engineer</span><span class="tag">Pilot</span><span class="tag">Robotics technician</span><p class="sm"><b>IB subjects:</b> Physics, Design Technology, Maths<br><b>College majors:</b> Engineering, Construction, Aviation</p></div>
+486
     <div class="card"><h3>The Thinker</h3><p class="mu sm">You are curious and enjoy research and solving difficult problems.</p><span class="tag">Data scientist</span><span class="tag">Doctor</span><span class="tag">Software engineer</span><span class="tag">Researcher</span><p class="sm"><b>IB subjects:</b> Biology, Chemistry, Maths, Computer Science<br><b>College majors:</b> Computer Science, Medicine, Natural Sciences</p></div>
+487
     <div class="card"><h3>The Creator</h3><p class="mu sm">You value originality and like open-ended work.</p><span class="tag">UX designer</span><span class="tag">Architect</span><span class="tag">Filmmaker</span><span class="tag">Journalist</span><p class="sm"><b>IB subjects:</b> Visual Arts, English, Film, Design Technology<br><b>College majors:</b> Design, Architecture, Media</p></div>
+488
     <div class="card"><h3>The Helper</h3><p class="mu sm">You enjoy supporting, teaching and working with people.</p><span class="tag">Teacher</span><span class="tag">Psychologist</span><span class="tag">Nurse</span><span class="tag">Social worker</span><p class="sm"><b>IB subjects:</b> Psychology, Global Politics, Biology<br><b>College majors:</b> Education, Psychology, Nursing</p></div>
+489
     <div class="card"><h3>The Leader</h3><p class="mu sm">You like to persuade, take initiative and lead projects.</p><span class="tag">Entrepreneur</span><span class="tag">Marketing manager</span><span class="tag">Lawyer</span><span class="tag">Consultant</span><p class="sm"><b>IB subjects:</b> Business Management, Economics, History<br><b>College majors:</b> Business, Law, Marketing</p></div>
+490
     <div class="card"><h3>The Organiser</h3><p class="mu sm">You like structure, accuracy and keeping things on schedule.</p><span class="tag">Accountant</span><span class="tag">Financial analyst</span><span class="tag">Operations manager</span><span class="tag">Actuary</span><p class="sm"><b>IB subjects:</b> Maths, Economics, Business Management<br><b>College majors:</b> Accounting, Finance, Economics</p></div>
+491
   </div>
+492
 </section>
+493
 
+494
 <!-- SCHOLARSHIPS -->
+495
 <section id="scholarships">
+496
   <h1>Scholarships</h1>
+497
   <p class="mu">Each listing shows its deadline. Scholarships that have already closed this year are marked, with their next round.</p>
+498
   <form class="bar">
+499
     <div><label for="sf">Field</label><br><select id="sf"><option value="">All fields</option><option value="stem">STEM</option><option value="bus">Business</option><option value="arts">Arts &amp; Design</option><option value="health">Health</option><option value="soc">Social Sciences</option><option value="edu">Education</option></select></div>
+500
     <div><label for="ss">Sort by</label><br><select id="ss"><option value="dl">Closest deadline</option><option value="az">Name (A–Z)</option></select></div>
+501
     <label><input type="checkbox" id="match"> Only scholarships that match my profile</label>
+502
     <input type="reset" value="Clear all filters">
+503
   </form>
+504
   <div class="notice r warn"><b>Your profile is incomplete, so matching can't work yet.</b> Showing all scholarships for now. <a href="#profile">Add your interests</a> to see ones that match you.</div>
+505
   <div class="lst">
+506
     <article class="card it sc any need" style="--a:11"><div><h3>UBC International Scholars Program</h3><div class="mu sm">University of British Columbia (UBC)</div><p>Amount: <b>Up to 100% of tuition and living expenses, based on demonstrated financial need</b></p><p><b>Deadline: 25 Nov 2026; extended deadline 2 Dec 2026 (2027 entry)</b></p><span class="tag">Any field</span><span class="tag w">Need-based</span><span class="tag w">Not for Nursing, Dental Hygiene, Medical Lab Science or dual degrees</span></div><div><input type="checkbox" class="sv" id="s1"><label for="s1" class="btn s"></label></div></article>
+507
     <article class="card it sc any need" style="--a:8"><div><h3>PM-USP Central Sector Scheme of Scholarship (CSSS)</h3><div class="mu sm">Department of Higher Education, Government of India</div><p>Amount: <b>₹12,000 / yr for years 1–3, then ₹20,000 / yr for years 4–5</b></p><p><b>Deadline: 30 Nov 2026</b></p><span class="tag">Any field</span><span class="tag w">Need-based</span></div><div><input type="checkbox" class="sv" id="s2"><label for="s2" class="btn s"></label></div></article>
+508
     <article class="card it sc any" style="--a:6"><div><h3>Melbourne International Undergraduate Scholarship</h3><div class="mu sm">University of Melbourne</div><p>Amount: <b>20% tuition fee remission for the full degree</b></p><p><b>Deadline: 30 Nov 2026 (Semester 1, 2027); 31 May 2027 (Semester 2, 2027)</b></p><span class="tag">Any field</span><span class="tag">Typically 42 IB points</span></div><div><input type="checkbox" class="sv" id="s3"><label for="s3" class="btn s"></label></div></article>
+509
     <article class="card it sc stem" style="--a:10"><div><h3>Singapore International Graduate Award (SINGA)</h3><div class="mu sm">A*STAR, NUS, NTU, SUTD, SMU and SIT</div><p>Amount: <b>Full tuition fees, ₹2.0 Lakhs / month stipend rising to ₹2.4 Lakhs / month, airfare and settling-in grant</b></p><p><b>Deadline: 1 Dec 2026 (August 2027 intake); 1 Jun 2027 (January 2028 intake)</b></p><span class="tag">STEM</span></div><div><input type="checkbox" class="sv" id="s4"><label for="s4" class="btn s"></label></div></article>
+510
     <article class="card it sc any" style="--a:12"><div><h3>Warwick Undergraduate Global Excellence Scholarship</h3><div class="mu sm">University of Warwick</div><p>Amount: <b>25%, 50% or 100% of tuition fees, plus ₹2.5 Lakhs in cash awards</b></p><p><b>Deadline: 13 Jan 2027 (UCAS course deadline); scholarship form in Feb 2027</b></p><span class="tag">Any field</span><span class="tag">Typically 38 IB points</span><span class="tag w">Not for MBChB Medicine</span></div><div><input type="checkbox" class="sv" id="s5"><label for="s5" class="btn s"></label></div></article>
+511
     <article class="card it sc any need" style="--a:4"><div><h3>Harvard University Need-Based Financial Aid (International)</h3><div class="mu sm">Harvard University</div><p>Amount: <b>Up to 100% of demonstrated financial need, about ₹61.8 Lakhs / yr on average</b></p><p><b>Deadline: 1 Feb 2027 (Regular Decision); Early Action on 1 Nov has passed</b></p><span class="tag">Any field</span><span class="tag w">Need-based</span></div><div><input type="checkbox" class="sv" id="s6"><label for="s6" class="btn s"></label></div></article>
+512
     <article class="card it sc stem" style="--a:7"><div><h3>NUS Science &amp; Technology Undergraduate Scholarship</h3><div class="mu sm">National University of Singapore (NUS)</div><p>Amount: <b>100% tuition, ₹4.4 Lakhs / yr living allowance, ₹1.3 Lakhs computer allowance, plus accommodation and travel allowances</b></p><p><b>Deadline: 19 Mar 2027 (matches the AY2027 admissions timeline)</b></p><span class="tag">STEM</span><span class="tag">Computing, Engineering or Science</span><span class="tag">Typically 40+ IB points</span></div><div><input type="checkbox" class="sv" id="s7"><label for="s7" class="btn s"></label></div></article>
+513
     <article class="card it sc any" style="--a:1"><div><h3>Australia Awards Scholarships</h3><div class="mu sm">Australian Government (Department of Foreign Affairs and Trade)</div><p>Amount: <b>Full tuition fees, return airfare, establishment allowance and fortnightly living stipend</b></p><p><b>Deadline: 30 Apr 2027 (annual cycle; opens 1 Feb 2027 for the 2028 intake)</b></p><span class="tag">Any field</span></div><div><input type="checkbox" class="sv" id="s8"><label for="s8" class="btn s"></label></div></article>
+514
     <article class="card it sc any" style="--a:3"><div><h3>Fulbright-Nehru Master’s Fellowships</h3><div class="mu sm">United States–India Educational Foundation (USIEF)</div><p>Amount: <b>Full tuition, living stipend, round-trip airfare and health coverage</b></p><p><b>Deadline: Mid-May (annual cycle; the 2028–29 cycle opens in early 2027)</b></p><span class="tag">Any field</span></div><div><input type="checkbox" class="sv" id="s9"><label for="s9" class="btn s"></label></div></article>
+515
     <article class="card it sc any need" style="--a:9"><div><h3>Reliance Foundation Undergraduate Scholarship</h3><div class="mu sm">Reliance Foundation</div><p>Amount: <b>Up to ₹2 Lakhs in total over the degree</b></p><p><b>Deadline: 5 Oct 2026 has passed; the next cycle opens in Aug 2027</b></p><span class="tag">Any field</span><span class="tag w">Need-based</span><span class="tag w">Closed this year</span></div><div><input type="checkbox" class="sv" id="s10"><label for="s10" class="btn s"></label></div></article>
+516
     <article class="card it sc any" style="--a:2"><div><h3>Chevening Scholarships</h3><div class="mu sm">UK Government (Foreign, Commonwealth &amp; Development Office)</div><p>Amount: <b>Full tuition fees, living stipend of about ₹1.6 Lakhs / month, airfare and visa fee</b></p><p><b>Deadline: 6 Oct 2026 has passed; the next cycle opens in Aug 2027</b></p><span class="tag">Any field</span><span class="tag w">Closed this year</span></div><div><input type="checkbox" class="sv" id="s11"><label for="s11" class="btn s"></label></div></article>
+517
     <article class="card it sc any" style="--a:5"><div><h3>Lester B. Pearson International Student Scholarship</h3><div class="mu sm">University of Toronto</div><p>Amount: <b>Full tuition, books, incidental fees and full residence support for 4 years</b></p><p><b>Deadline: 6 Nov 2026 has passed; annual cycle (school nomination due early Oct)</b></p><span class="tag">Any field</span><span class="tag w">Closed this year</span></div><div><input type="checkbox" class="sv" id="s12"><label for="s12" class="btn s"></label></div></article>
+518
   </div>
+519
 </section>
+520
 
+521
 <!-- COLLEGES -->
+522
 <section id="colleges">
+523
   <h1>College Search</h1>
+524
   <p class="mu">40 colleges in Australia, Canada, India, Singapore, the UK and the USA. Filter by location, subject and type, and tick “Compare” to see colleges side by side.</p>
+525
   <p class="info sm">Fees are shown in Indian rupees (₹) per year. Rupee amounts use rounded exchange rates from 14 Nov 2026 (about ₹95 per USD, ₹64.5 per AUD, ₹67 per CAD, ₹74 per SGD, ₹125.5 per GBP), so they will change as rates move. Fees and acceptance rates are approximate and do not include living costs. Singapore fees include the MOE Tuition Grant, which needs a 3-year work bond in Singapore. Always check the college's official website before applying.</p>
+526
   <form class="bar">
+527
     <div><label for="cc">Location</label><br><select id="cc"><option value="">Anywhere</option><option value="Australia">Australia</option><option value="Canada">Canada</option><option value="India">India</option><option value="Singapore">Singapore</option><option value="UK">UK</option><option value="USA">USA</option></select></div>
+528
     <div><label for="cf">Subject area</label><br><select id="cf"><option value="">All subjects</option><option value="stem">STEM</option><option value="bus">Business</option><option value="arts">Arts &amp; Design</option><option value="health">Health</option><option value="soc">Social Sciences</option><option value="edu">Education</option></select></div>
+529
     <div><label for="ct">Type</label><br><select id="ct"><option value="">Any type</option><option value="Public">Public</option><option value="Private">Private</option></select></div>
+530
     <input type="reset" value="Clear all filters">
+531
   </form>
+532
   <div class="lst">
+533
     <article class="card it co Canada Public arts bus stem health"><div><h3>University of British Columbia (UBC)</h3><div class="mu sm">Vancouver &amp; Kelowna, Canada · Public</div><p>Fees: <b>₹29.5–38.9 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 52–63%</b></p><p><b>Deadline: 15 Nov 2026 (early scholarship consideration); 15 Jan 2027 (standard)</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Business</span><span class="tag">STEM</span><span class="tag">Health</span><p class="mu sm">Arts &amp; Humanities, Business &amp; Economics, Computer Science, Engineering &amp; Applied Sciences, Forestry &amp; Environmental Management, Land &amp; Food Systems, Medicine &amp; Nursing, Sciences</p></div><div class="side"><div><input type="checkbox" class="sv" id="c1"><label for="c1" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m1"> Compare</label></div></article>
+534
     <article class="card it co Australia Public arts bus edu stem soc health"><div><h3>The University of Melbourne</h3><div class="mu sm">Melbourne, Australia · Public</div><p>Fees: <b>₹25.8–41.9 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 70–80%</b></p><p><b>Deadline: Rolling intakes; Semester 1 applications close by late Nov (e.g. 30 Nov)</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Business</span><span class="tag">Education</span><span class="tag">STEM</span><span class="tag">Social Sciences</span><span class="tag">Health</span><p class="mu sm">Architecture &amp; Planning, Arts &amp; Humanities, Business &amp; Economics, Education, Engineering &amp; IT, Law, Medicine &amp; Health, Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c2"><label for="c2" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m2"> Compare</label></div></article>
+535
     <article class="card it co Australia Public arts bus edu stem soc health"><div><h3>Monash University</h3><div class="mu sm">Melbourne, Australia · Public</div><p>Fees: <b>₹20.9–34.2 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 40%</b></p><p><b>Deadline: Rolling; apply by late Nov (Semester 1) or mid-Jun (Semester 2)</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Business</span><span class="tag">Education</span><span class="tag">STEM</span><span class="tag">Social Sciences</span><span class="tag">Health</span><p class="mu sm">Art, Design &amp; Architecture, Arts &amp; Humanities, Business &amp; Economics, Education, Engineering, IT, Law, Medicine, Nursing &amp; Health Sciences, Pharmacy, Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c3"><label for="c3" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m3"> Compare</label></div></article>
+536
     <article class="card it co Australia Public stem arts bus edu soc health"><div><h3>The University of Queensland (UQ)</h3><div class="mu sm">Brisbane, Australia · Public</div><p>Fees: <b>₹21.5–29.7 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 40–64%</b></p><p><b>Deadline: 30 Nov (Semester 1) and 31 May (Semester 2)</b></p><span class="tag">STEM</span><span class="tag">Arts &amp; Design</span><span class="tag">Business</span><span class="tag">Education</span><span class="tag">Social Sciences</span><span class="tag">Health</span><p class="mu sm">Agriculture &amp; Environment, Architecture &amp; Design, Arts &amp; Humanities, Business &amp; Economics, Education, Engineering &amp; Computing, Law, Health &amp; Behavioural Sciences, Medicine, Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c4"><label for="c4" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m4"> Compare</label></div></article>
+537
     <article class="card it co USA Public stem bus soc"><div><h3>University of California, Berkeley</h3><div class="mu sm">Berkeley, CA, USA · Public</div><p>Fees: <b>₹46.1 Lakhs / yr</b> · Acceptance rate: <b>Approx. 11%</b></p><p><b>Deadline: 30 Nov 2026 (UC portal)</b></p><span class="tag">STEM</span><span class="tag">Business</span><span class="tag">Social Sciences</span><p class="mu sm">Cell/Molecular Biology, Computer Science, Economics, Electrical Engineering, Political Science, Data Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c5"><label for="c5" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m5"> Compare</label></div></article>
+538
     <article class="card it co India Private soc bus arts stem"><div><h3>FLAME University</h3><div class="mu sm">Pune, India · Private</div><p>Fees: <b>₹11.95–13.60 Lakhs / yr</b> · Acceptance rate: <b>Approx. 30–35%</b></p><p><b>Deadline: Varies by admission cycle: Cycle 1 closes in early Dec; later cycles run through Apr 2027</b></p><span class="tag">Social Sciences</span><span class="tag">Business</span><span class="tag">Arts &amp; Design</span><span class="tag">STEM</span><p class="mu sm">Liberal Education, Business/Management (BBA), Digital Arts, Communication, Design, Applied Sciences (B.Sc.)</p></div><div class="side"><div><input type="checkbox" class="sv" id="c6"><label for="c6" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m6"> Compare</label></div></article>
+539
     <article class="card it co Australia Public arts soc bus stem health"><div><h3>The University of Sydney</h3><div class="mu sm">Sydney, Australia · Public</div><p>Fees: <b>₹29.9–53.9 Lakhs / yr</b> · Acceptance rate: <b>Approx. 30%</b></p><p><b>Deadline: Semester 1 closes Dec/Jan; Semester 2 closes mid-Jun</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Social Sciences</span><span class="tag">Business</span><span class="tag">STEM</span><span class="tag">Health</span><p class="mu sm">Architecture &amp; Design, Arts &amp; Social Sciences, Business, Engineering &amp; Computer Science, Law, Medicine &amp; Health, Music, Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c7"><label for="c7" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m7"> Compare</label></div></article>
+540
     <article class="card it co Australia Public arts soc bus stem health"><div><h3>Australian National University (ANU)</h3><div class="mu sm">Canberra, Australia · Public</div><p>Fees: <b>₹25.2–31.0 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 35–70%</b></p><p><b>Deadline: 15 Dec (Semester 1); rolling windows for international students</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Social Sciences</span><span class="tag">Business</span><span class="tag">STEM</span><span class="tag">Health</span><p class="mu sm">Arts &amp; Social Sciences, Asia &amp; the Pacific, Business &amp; Economics, Engineering, Computing &amp; Cybernetics, Law, Medicine &amp; Health, Natural &amp; Physical Sciences</p></div><div class="side"><div><input type="checkbox" class="sv" id="c8"><label for="c8" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m8"> Compare</label></div></article>
+541
     <article class="card it co USA Private stem arts bus"><div><h3>Massachusetts Institute of Technology (MIT)</h3><div class="mu sm">Cambridge, MA, USA · Private</div><p>Fees: <b>₹57.1 Lakhs / yr</b> · Acceptance rate: <b>Approx. 4.8%</b></p><p><b>Deadline: 1 Jan 2027 (Regular); Early Action on 1 Nov has passed</b></p><span class="tag">STEM</span><span class="tag">Arts &amp; Design</span><span class="tag">Business</span><p class="mu sm">Engineering, Computer Science, Physics, Architecture, Management (Sloan), Economics</p></div><div class="side"><div><input type="checkbox" class="sv" id="c9"><label for="c9" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m9"> Compare</label></div></article>
+542
     <article class="card it co USA Private soc stem arts"><div><h3>Harvard University</h3><div class="mu sm">Cambridge, MA, USA · Private</div><p>Fees: <b>₹56.0–58.0 Lakhs / yr</b> · Acceptance rate: <b>Approx. 3.4%</b></p><p><b>Deadline: 1 Jan 2027 (Regular); Early Action on 1 Nov has passed</b></p><span class="tag">Social Sciences</span><span class="tag">STEM</span><span class="tag">Arts &amp; Design</span><p class="mu sm">Social Sciences, Biology, Mathematics, Computer Science, History, Physical Sciences</p></div><div class="side"><div><input type="checkbox" class="sv" id="c10"><label for="c10" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m10"> Compare</label></div></article>
+543
     <article class="card it co USA Private soc stem arts"><div><h3>Columbia University</h3><div class="mu sm">New York City, USA · Private</div><p>Fees: <b>₹61.8–65.0 Lakhs / yr</b> · Acceptance rate: <b>Approx. 3.9%</b></p><p><b>Deadline: 1 Jan 2027 (Regular); Early Decision on 1 Nov has passed</b></p><span class="tag">Social Sciences</span><span class="tag">STEM</span><span class="tag">Arts &amp; Design</span><p class="mu sm">Social Sciences, Computer and Information Sciences, Engineering, Biological and Biomedical Sciences, History</p></div><div class="side"><div><input type="checkbox" class="sv" id="c11"><label for="c11" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m11"> Compare</label></div></article>
+544
     <article class="card it co USA Private stem health bus soc"><div><h3>Stanford University</h3><div class="mu sm">Stanford, CA, USA · Private</div><p>Fees: <b>₹59.4 Lakhs / yr</b> · Acceptance rate: <b>Approx. 3.9%</b></p><p><b>Deadline: 5 Jan 2027 (Regular); Restrictive Early Action on 1 Nov has passed</b></p><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Business</span><span class="tag">Social Sciences</span><p class="mu sm">Computer Science, Engineering, Human Biology, Economics, Symbolic Systems, International Relations</p></div><div class="side"><div><input type="checkbox" class="sv" id="c12"><label for="c12" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m12"> Compare</label></div></article>
+545
     <article class="card it co Canada Public stem arts bus health"><div><h3>University of Toronto</h3><div class="mu sm">Toronto, Canada · Public</div><p>Fees: <b>₹43.5–48.2 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 43%</b></p><p><b>Deadline: 15 Jan 2027 (Fall intake); applying by early Nov is recommended</b></p><span class="tag">STEM</span><span class="tag">Arts &amp; Design</span><span class="tag">Business</span><span class="tag">Health</span><p class="mu sm">Applied Science &amp; Engineering, Arts &amp; Sciences, Architecture, Landscape &amp; Design, Business &amp; Commerce, Medicine, Nursing, Music, Kinesiology</p></div><div class="side"><div><input type="checkbox" class="sv" id="c13"><label for="c13" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m13"> Compare</label></div></article>
+546
     <article class="card it co Canada Public stem arts edu soc bus health"><div><h3>McGill University</h3><div class="mu sm">Montreal, Canada · Public</div><p>Fees: <b>₹26.8–45.6 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 43%</b></p><p><b>Deadline: 15 Jan 2027; supporting documents by 1 Mar</b></p><span class="tag">STEM</span><span class="tag">Arts &amp; Design</span><span class="tag">Education</span><span class="tag">Social Sciences</span><span class="tag">Business</span><span class="tag">Health</span><p class="mu sm">Agricultural &amp; Environmental Sciences, Arts, Education, Engineering, Law, Management, Medicine &amp; Health Sciences, Music, Religious Studies, Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c14"><label for="c14" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m14"> Compare</label></div></article>
+547
     <article class="card it co Canada Public bus stem health arts soc"><div><h3>McMaster University</h3><div class="mu sm">Hamilton, Canada · Public</div><p>Fees: <b>₹29.5–37.5 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 59%</b></p><p><b>Deadline: 15 Jan 2027 (competitive programs); general profiles open until 1 Apr</b></p><span class="tag">Business</span><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Arts &amp; Design</span><span class="tag">Social Sciences</span><p class="mu sm">Business, Engineering, Health Sciences, Humanities, Science, Social Sciences</p></div><div class="side"><div><input type="checkbox" class="sv" id="c15"><label for="c15" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m15"> Compare</label></div></article>
+548
     <article class="card it co Canada Public arts stem health"><div><h3>University of Waterloo</h3><div class="mu sm">Waterloo, Canada · Public</div><p>Fees: <b>₹32.2–44.9 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 53% (below 15% for top tech degrees)</b></p><p><b>Deadline: 15 Jan 2027 (Engineering); 1 Feb 2027 (most other faculties)</b></p><span class="tag">Arts &amp; Design</span><span class="tag">STEM</span><span class="tag">Health</span><p class="mu sm">Arts, Engineering, Environment, Health, Mathematics, Computer Science, Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c16"><label for="c16" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m16"> Compare</label></div></article>
+549
     <article class="card it co Canada Public arts stem health soc bus"><div><h3>Western University</h3><div class="mu sm">London, ON, Canada · Public</div><p>Fees: <b>₹28.1–38.9 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 58%</b></p><p><b>Deadline: 15 Jan 2027 for full consideration; rolling evaluations until Jun</b></p><span class="tag">Arts &amp; Design</span><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Social Sciences</span><span class="tag">Business</span><p class="mu sm">Arts &amp; Humanities, Engineering, Health Sciences, Information &amp; Media Studies, Music, Science, Social Science, Business (Ivey)</p></div><div class="side"><div><input type="checkbox" class="sv" id="c17"><label for="c17" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m17"> Compare</label></div></article>
+550
     <article class="card it co Singapore Public stem bus arts soc health"><div><h3>Nanyang Technological University (NTU)</h3><div class="mu sm">Singapore, Singapore · Public</div><p>Fees: <b>₹14.9–28.9 Lakhs / yr</b> · Acceptance rate: <b>Approx. 15–25%</b></p><p><b>Deadline: Mid-Jan to mid-Mar 2027</b></p><span class="tag">STEM</span><span class="tag">Business</span><span class="tag">Arts &amp; Design</span><span class="tag">Social Sciences</span><span class="tag">Health</span><p class="mu sm">Engineering, Science, Business, Humanities, Arts &amp; Social Sciences, Medicine</p></div><div class="side"><div><input type="checkbox" class="sv" id="c18"><label for="c18" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m18"> Compare</label></div></article>
+551
     <article class="card it co UK Public stem health bus"><div><h3>Imperial College London</h3><div class="mu sm">London, UK · Public</div><p>Fees: <b>₹43.9–51.5 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 15%</b></p><p><b>Deadline: 29 Jan 2027 (UCAS)</b></p><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Business</span><p class="mu sm">Engineering, Medicine, Natural Sciences, Imperial College Business School</p></div><div class="side"><div><input type="checkbox" class="sv" id="c19"><label for="c19" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m19"> Compare</label></div></article>
+552
     <article class="card it co UK Public arts stem soc health"><div><h3>University College London (UCL)</h3><div class="mu sm">London, UK · Public</div><p>Fees: <b>₹32.9–48.1 Lakhs / yr</b> · Acceptance rate: <b>Approx. 29%</b></p><p><b>Deadline: 29 Jan 2027 (UCAS)</b></p><span class="tag">Arts &amp; Design</span><span class="tag">STEM</span><span class="tag">Social Sciences</span><span class="tag">Health</span><p class="mu sm">Arts &amp; Humanities, Built Environment (Bartlett), Engineering Sciences, Laws, Life Sciences, Medical Sciences</p></div><div class="side"><div><input type="checkbox" class="sv" id="c20"><label for="c20" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m20"> Compare</label></div></article>
+553
     <article class="card it co UK Public arts soc health stem"><div><h3>The University of Edinburgh</h3><div class="mu sm">Edinburgh, UK · Public</div><p>Fees: <b>₹30.7–43.9 Lakhs / yr</b> · Acceptance rate: <b>Approx. 40–50%</b></p><p><b>Deadline: 29 Jan 2027 (UCAS)</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Social Sciences</span><span class="tag">Health</span><span class="tag">STEM</span><p class="mu sm">Arts, Humanities &amp; Social Sciences, Medicine &amp; Veterinary Medicine, Science &amp; Engineering</p></div><div class="side"><div><input type="checkbox" class="sv" id="c21"><label for="c21" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m21"> Compare</label></div></article>
+554
     <article class="card it co UK Public bus soc"><div><h3>London School of Economics (LSE)</h3><div class="mu sm">London, UK · Public</div><p>Fees: <b>₹32.1–35.1 Lakhs / yr</b> · Acceptance rate: <b>Approx. 9%</b></p><p><b>Deadline: 29 Jan 2027 (UCAS)</b></p><span class="tag">Business</span><span class="tag">Social Sciences</span><p class="mu sm">Economics, International Relations, Law, Sociology, Political Science, Finance &amp; Management</p></div><div class="side"><div><input type="checkbox" class="sv" id="c22"><label for="c22" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m22"> Compare</label></div></article>
+555
     <article class="card it co Australia Public arts bus stem soc health"><div><h3>UNSW Sydney</h3><div class="mu sm">Sydney, Australia · Public</div><p>Fees: <b>₹29.0–40.6 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 30–60% (by program)</b></p><p><b>Deadline: Rolling rounds before Term 1 (Feb), Term 2 (May) and Term 3 (Sep)</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Business</span><span class="tag">STEM</span><span class="tag">Social Sciences</span><span class="tag">Health</span><p class="mu sm">Arts, Design &amp; Architecture, Business, Engineering, Law &amp; Justice, Medicine &amp; Health, Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c23"><label for="c23" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m23"> Compare</label></div></article>
+556
     <article class="card it co USA Public bus stem soc"><div><h3>University of Michigan</h3><div class="mu sm">Ann Arbor, USA · Public</div><p>Fees: <b>₹52.2–56.0 Lakhs / yr</b> · Acceptance rate: <b>Approx. 18%</b></p><p><b>Deadline: 1 Feb 2027 (Regular); Early Action on 1 Nov has passed</b></p><span class="tag">Business</span><span class="tag">STEM</span><span class="tag">Social Sciences</span><p class="mu sm">Business Administration (Ross), Engineering, Computer Science, Psychology, Economics, Political Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c24"><label for="c24" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m24"> Compare</label></div></article>
+557
     <article class="card it co Singapore Public arts stem bus soc health"><div><h3>National University of Singapore (NUS)</h3><div class="mu sm">Singapore, Singapore · Public</div><p>Fees: <b>₹15.8–32.9 Lakhs / yr</b> · Acceptance rate: <b>Approx. 5–10%</b></p><p><b>Deadline: Mid-Feb to mid-Mar 2027</b></p><span class="tag">Arts &amp; Design</span><span class="tag">STEM</span><span class="tag">Business</span><span class="tag">Social Sciences</span><span class="tag">Health</span><p class="mu sm">Humanities &amp; Sciences, Design &amp; Engineering, Computing, Business, Law, Medicine</p></div><div class="side"><div><input type="checkbox" class="sv" id="c25"><label for="c25" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m25"> Compare</label></div></article>
+558
     <article class="card it co Canada Public stem bus edu soc health"><div><h3>University of Alberta</h3><div class="mu sm">Edmonton, Canada · Public</div><p>Fees: <b>₹20.1–31.5 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 52%</b></p><p><b>Deadline: 1 Mar 2027 (Fall intake); documents by mid-Jun</b></p><span class="tag">STEM</span><span class="tag">Business</span><span class="tag">Education</span><span class="tag">Social Sciences</span><span class="tag">Health</span><p class="mu sm">Agriculture, Life &amp; Environmental Sciences, Business, Education, Engineering, Law, Medicine &amp; Dentistry, Nursing, Pharmacy, Science</p></div><div class="side"><div><input type="checkbox" class="sv" id="c26"><label for="c26" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m26"> Compare</label></div></article>
+559
     <article class="card it co Canada Public arts bus stem health soc"><div><h3>University of Calgary</h3><div class="mu sm">Calgary, Canada · Public</div><p>Fees: <b>₹18.1–28.1 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 40–55%</b></p><p><b>Deadline: 1 Mar 2027 (Fall term)</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Business</span><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Social Sciences</span><p class="mu sm">Arts, Architecture, Planning &amp; Landscape, Business, Engineering, Kinesiology, Law, Medicine, Nursing, Science, Social Work</p></div><div class="side"><div><input type="checkbox" class="sv" id="c27"><label for="c27" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m27"> Compare</label></div></article>
+560
     <article class="card it co Singapore Public arts stem"><div><h3>Singapore University of Technology and Design (SUTD)</h3><div class="mu sm">Singapore, Singapore · Public</div><p>Fees: <b>₹23.4 Lakhs / yr</b> · Acceptance rate: <b>Approx. 36%</b></p><p><b>Deadline: 2 Mar to 19 Mar 2027</b></p><span class="tag">Arts &amp; Design</span><span class="tag">STEM</span><p class="mu sm">Architecture and Sustainable Design, Engineering Product Development, Engineering Systems and Design, Computer Science and Design</p></div><div class="side"><div><input type="checkbox" class="sv" id="c28"><label for="c28" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m28"> Compare</label></div></article>
+561
     <article class="card it co Singapore Public stem health soc"><div><h3>Singapore Institute of Technology (SIT)</h3><div class="mu sm">Singapore, Singapore · Public</div><p>Fees: <b>₹16.3–25.2 Lakhs / yr</b> · Acceptance rate: <b>Approx. 45%</b></p><p><b>Deadline: Mid-Mar 2027</b></p><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Social Sciences</span><p class="mu sm">Engineering, Infocomm Technology, Health and Social Sciences, Food, Chemical and Biotechnology</p></div><div class="side"><div><input type="checkbox" class="sv" id="c29"><label for="c29" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m29"> Compare</label></div></article>
+562
     <article class="card it co Singapore Public bus soc arts stem"><div><h3>Singapore University of Social Sciences (SUSS)</h3><div class="mu sm">Singapore, Singapore · Public</div><p>Fees: <b>₹14.8–22.2 Lakhs / yr</b> · Acceptance rate: <b>Approx. 40–50%</b></p><p><b>Deadline: Mid-Mar 2027</b></p><span class="tag">Business</span><span class="tag">Social Sciences</span><span class="tag">Arts &amp; Design</span><span class="tag">STEM</span><p class="mu sm">Business, Human Development, Humanities and Behavioural Sciences, Science and Technology</p></div><div class="side"><div><input type="checkbox" class="sv" id="c30"><label for="c30" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m30"> Compare</label></div></article>
+563
     <article class="card it co Singapore Public bus stem soc"><div><h3>Singapore Management University (SMU)</h3><div class="mu sm">Singapore, Singapore · Public</div><p>Fees: <b>₹19.4 Lakhs / yr</b> · Acceptance rate: <b>Approx. 35–49%</b></p><p><b>Deadline: 19 Mar 2027</b></p><span class="tag">Business</span><span class="tag">STEM</span><span class="tag">Social Sciences</span><p class="mu sm">Accountancy, Business Administration, Economics, Computing &amp; Information Systems, Law, Social Sciences</p></div><div class="side"><div><input type="checkbox" class="sv" id="c31"><label for="c31" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m31"> Compare</label></div></article>
+564
     <article class="card it co India Public stem"><div><h3>Indian Institute of Science (IISc Bangalore)</h3><div class="mu sm">Bengaluru, India · Public</div><p>Fees: <b>₹1.9–4.8 Lakhs / yr</b> · Acceptance rate: <b>Under 1% (highly selective)</b></p><p><b>Deadline: 31 Mar 2027</b></p><span class="tag">STEM</span><p class="mu sm">Biological Sciences, Chemical Sciences, Engineering, Mathematical &amp; Physical Sciences, Advanced Tech Research</p></div><div class="side"><div><input type="checkbox" class="sv" id="c32"><label for="c32" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m32"> Compare</label></div></article>
+565
     <article class="card it co India Public stem arts"><div><h3>Indian Institute of Technology Bombay (IIT Bombay)</h3><div class="mu sm">Mumbai, India · Public</div><p>Fees: <b>₹3.8–5.7 Lakhs / yr</b> · Acceptance rate: <b>Under 1% (extremely competitive)</b></p><p><b>Deadline: Mid-Apr to May 2027</b></p><span class="tag">STEM</span><span class="tag">Arts &amp; Design</span><p class="mu sm">Aerospace, Chemical, Civil, Computer Science, Electrical, Mechanical Engineering, Pure Sciences, Design</p></div><div class="side"><div><input type="checkbox" class="sv" id="c33"><label for="c33" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m33"> Compare</label></div></article>
+566
     <article class="card it co India Public stem"><div><h3>Indian Institute of Technology Delhi (IIT Delhi)</h3><div class="mu sm">New Delhi, India · Public</div><p>Fees: <b>₹3.8–5.7 Lakhs / yr</b> · Acceptance rate: <b>Under 1%</b></p><p><b>Deadline: Late Apr 2027</b></p><span class="tag">STEM</span><p class="mu sm">Engineering disciplines, Atmospheric Sciences, Biomedical Engineering, Energy Studies, Computer Applications</p></div><div class="side"><div><input type="checkbox" class="sv" id="c34"><label for="c34" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m34"> Compare</label></div></article>
+567
     <article class="card it co Canada Public arts edu stem health soc bus"><div><h3>University of Ottawa</h3><div class="mu sm">Ottawa, Canada · Public</div><p>Fees: <b>₹16.8–33.5 Lakhs+ / yr</b> · Acceptance rate: <b>Approx. 42%</b></p><p><b>Deadline: 1 May 2027 for most international programs (competitive programs fill earlier)</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Education</span><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Social Sciences</span><span class="tag">Business</span><p class="mu sm">Arts, Education, Engineering, Health Sciences, Law, Medicine, Science, Social Sciences, Management</p></div><div class="side"><div><input type="checkbox" class="sv" id="c35"><label for="c35" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m35"> Compare</label></div></article>
+568
     <article class="card it co India Public arts bus soc stem"><div><h3>University of Delhi</h3><div class="mu sm">New Delhi, India · Public</div><p>Fees: <b>₹57,000 – ₹2.3 Lakhs / yr</b> · Acceptance rate: <b>10–20% (foreign students quota)</b></p><p><b>Deadline: 31 May 2027</b></p><span class="tag">Arts &amp; Design</span><span class="tag">Business</span><span class="tag">Social Sciences</span><span class="tag">STEM</span><p class="mu sm">Arts, Commerce, Social Sciences, Mathematical Sciences, Law, Fine Arts</p></div><div class="side"><div><input type="checkbox" class="sv" id="c36"><label for="c36" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m36"> Compare</label></div></article>
+569
     <article class="card it co India Private stem health bus arts"><div><h3>BITS Pilani</h3><div class="mu sm">Pilani, India · Private (Deemed)</div><p>Fees: <b>₹6.7–8.6 Lakhs / yr</b> · Acceptance rate: <b>Approx. 5–10%</b></p><p><b>Deadline: 15 Jun 2027</b></p><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Business</span><span class="tag">Arts &amp; Design</span><p class="mu sm">Engineering &amp; Technology, Pharmacy, Science, Management, Liberal Arts</p></div><div class="side"><div><input type="checkbox" class="sv" id="c37"><label for="c37" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m37"> Compare</label></div></article>
+570
     <article class="card it co India Private soc bus arts"><div><h3>O.P. Jindal Global University</h3><div class="mu sm">Sonipat (NCR Delhi), India · Private</div><p>Fees: <b>₹4.3–8.1 Lakhs / yr</b> · Acceptance rate: <b>Approx. 35–50%</b></p><p><b>Deadline: Rolling admissions until 30 Jun 2027</b></p><span class="tag">Social Sciences</span><span class="tag">Business</span><span class="tag">Arts &amp; Design</span><p class="mu sm">Law, Business, International Affairs, Liberal Arts, Journalism, Psychology, Public Policy</p></div><div class="side"><div><input type="checkbox" class="sv" id="c38"><label for="c38" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m38"> Compare</label></div></article>
+571
     <article class="card it co UK Public arts stem health soc"><div><h3>University of Oxford</h3><div class="mu sm">Oxford, UK · Public</div><p>Fees: <b>₹41.5–61.0 Lakhs / yr</b> · Acceptance rate: <b>Approx. 14%</b></p><p><b>Deadline: 15 Oct deadline has passed for 2027 entry (next: Oct 2027). Applications go through UCAS</b></p><span class="tag">Arts &amp; Design</span><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Social Sciences</span><p class="mu sm">Humanities, Mathematical, Physical &amp; Life Sciences, Medical Sciences, Social Sciences</p></div><div class="side"><div><input type="checkbox" class="sv" id="c39"><label for="c39" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m39"> Compare</label></div></article>
+572
     <article class="card it co UK Public arts stem health soc"><div><h3>University of Cambridge</h3><div class="mu sm">Cambridge, UK · Public</div><p>Fees: <b>₹30.7–55.2 Lakhs / yr</b> · Acceptance rate: <b>Approx. 15–18%</b></p><p><b>Deadline: 15 Oct deadline has passed for 2027 entry (next: Oct 2027). Applications go through UCAS</b></p><span class="tag">Arts &amp; Design</span><span class="tag">STEM</span><span class="tag">Health</span><span class="tag">Social Sciences</span><p class="mu sm">Arts and Humanities, Biological Sciences, Clinical Medicine, Humanities and Social Sciences, Physical Sciences, Technology</p></div><div class="side"><div><input type="checkbox" class="sv" id="c40"><label for="c40" class="btn s"></label></div><label><input type="checkbox" class="cmp" id="m40"> Compare</label></div></article>
+573
   </div>
+574
   <div class="r cph"><h2 style="margin-top:1.5rem">Compare colleges</h2>
+575
     <div class="card tw"><table>
+576
       <tr><th>College</th><th>Location</th><th>Type</th><th>Fees</th><th>Acceptance</th><th>Deadline</th></tr>
+577
       <tr class="r m1"><td>University of British Columbia (UBC)</td><td>Vancouver &amp; Kelowna, Canada</td><td>Public</td><td>₹29.5–38.9 Lakhs+ / yr</td><td>Approx. 52–63%</td><td>15 Nov 2026</td></tr>
+578
       <tr class="r m2"><td>The University of Melbourne</td><td>Melbourne, Australia</td><td>Public</td><td>₹25.8–41.9 Lakhs+ / yr</td><td>Approx. 70–80%</td><td>30 Nov 2026</td></tr>
+579
       <tr class="r m3"><td>Monash University</td><td>Melbourne, Australia</td><td>Public</td><td>₹20.9–34.2 Lakhs+ / yr</td><td>Approx. 40%</td><td>Late Nov 2026</td></tr>
+580
       <tr class="r m4"><td>The University of Queensland (UQ)</td><td>Brisbane, Australia</td><td>Public</td><td>₹21.5–29.7 Lakhs+ / yr</td><td>Approx. 40–64%</td><td>30 Nov 2026</td></tr>
+581
       <tr class="r m5"><td>University of California, Berkeley</td><td>Berkeley, CA, USA</td><td>Public</td><td>₹46.1 Lakhs / yr</td><td>Approx. 11%</td><td>30 Nov 2026</td></tr>
+582
       <tr class="r m6"><td>FLAME University</td><td>Pune, India</td><td>Private</td><td>₹11.95–13.60 Lakhs / yr</td><td>Approx. 30–35%</td><td>Early Dec 2026 (Cycle 1)</td></tr>
+583
       <tr class="r m7"><td>The University of Sydney</td><td>Sydney, Australia</td><td>Public</td><td>₹29.9–53.9 Lakhs / yr</td><td>Approx. 30%</td><td>Dec 2026 – Jan 2027</td></tr>
+584
       <tr class="r m8"><td>Australian National University (ANU)</td><td>Canberra, Australia</td><td>Public</td><td>₹25.2–31.0 Lakhs+ / yr</td><td>Approx. 35–70%</td><td>15 Dec 2026</td></tr>
+585
       <tr class="r m9"><td>Massachusetts Institute of Technology (MIT)</td><td>Cambridge, MA, USA</td><td>Private</td><td>₹57.1 Lakhs / yr</td><td>Approx. 4.8%</td><td>1 Jan 2027</td></tr>
+586
       <tr class="r m10"><td>Harvard University</td><td>Cambridge, MA, USA</td><td>Private</td><td>₹56.0–58.0 Lakhs / yr</td><td>Approx. 3.4%</td><td>1 Jan 2027</td></tr>
+587
       <tr class="r m11"><td>Columbia University</td><td>New York City, USA</td><td>Private</td><td>₹61.8–65.0 Lakhs / yr</td><td>Approx. 3.9%</td><td>1 Jan 2027</td></tr>
+588
       <tr class="r m12"><td>Stanford University</td><td>Stanford, CA, USA</td><td>Private</td><td>₹59.4 Lakhs / yr</td><td>Approx. 3.9%</td><td>5 Jan 2027</td></tr>
+589
       <tr class="r m13"><td>University of Toronto</td><td>Toronto, Canada</td><td>Public</td><td>₹43.5–48.2 Lakhs+ / yr</td><td>Approx. 43%</td><td>15 Jan 2027</td></tr>
+590
       <tr class="r m14"><td>McGill University</td><td>Montreal, Canada</td><td>Public</td><td>₹26.8–45.6 Lakhs+ / yr</td><td>Approx. 43%</td><td>15 Jan 2027</td></tr>
+591
       <tr class="r m15"><td>McMaster University</td><td>Hamilton, Canada</td><td>Public</td><td>₹29.5–37.5 Lakhs+ / yr</td><td>Approx. 59%</td><td>15 Jan 2027</td></tr>
+592
       <tr class="r m16"><td>University of Waterloo</td><td>Waterloo, Canada</td><td>Public</td><td>₹32.2–44.9 Lakhs+ / yr</td><td>Approx. 53% (below 15% for top tech degrees)</td><td>15 Jan 2027</td></tr>
+593
       <tr class="r m17"><td>Western University</td><td>London, ON, Canada</td><td>Public</td><td>₹28.1–38.9 Lakhs+ / yr</td><td>Approx. 58%</td><td>15 Jan 2027</td></tr>
+594
       <tr class="r m18"><td>Nanyang Technological University (NTU)</td><td>Singapore, Singapore</td><td>Public</td><td>₹14.9–28.9 Lakhs / yr</td><td>Approx. 15–25%</td><td>Mid-Jan to mid-Mar 2027</td></tr>
+595
       <tr class="r m19"><td>Imperial College London</td><td>London, UK</td><td>Public</td><td>₹43.9–51.5 Lakhs+ / yr</td><td>Approx. 15%</td><td>29 Jan 2027</td></tr>
+596
       <tr class="r m20"><td>University College London (UCL)</td><td>London, UK</td><td>Public</td><td>₹32.9–48.1 Lakhs / yr</td><td>Approx. 29%</td><td>29 Jan 2027</td></tr>
+597
       <tr class="r m21"><td>The University of Edinburgh</td><td>Edinburgh, UK</td><td>Public</td><td>₹30.7–43.9 Lakhs / yr</td><td>Approx. 40–50%</td><td>29 Jan 2027</td></tr>
+598
       <tr class="r m22"><td>London School of Economics (LSE)</td><td>London, UK</td><td>Public</td><td>₹32.1–35.1 Lakhs / yr</td><td>Approx. 9%</td><td>29 Jan 2027</td></tr>
+599
       <tr class="r m23"><td>UNSW Sydney</td><td>Sydney, Australia</td><td>Public</td><td>₹29.0–40.6 Lakhs+ / yr</td><td>Approx. 30–60% (by program)</td><td>Rolling (Term 1: Feb 2027)</td></tr>
+600
       <tr class="r m24"><td>University of Michigan</td><td>Ann Arbor, USA</td><td>Public</td><td>₹52.2–56.0 Lakhs / yr</td><td>Approx. 18%</td><td>1 Feb 2027</td></tr>
+601
       <tr class="r m25"><td>National University of Singapore (NUS)</td><td>Singapore, Singapore</td><td>Public</td><td>₹15.8–32.9 Lakhs / yr</td><td>Approx. 5–10%</td><td>Mid-Feb to mid-Mar 2027</td></tr>
+602
       <tr class="r m26"><td>University of Alberta</td><td>Edmonton, Canada</td><td>Public</td><td>₹20.1–31.5 Lakhs+ / yr</td><td>Approx. 52%</td><td>1 Mar 2027</td></tr>
+603
       <tr class="r m27"><td>University of Calgary</td><td>Calgary, Canada</td><td>Public</td><td>₹18.1–28.1 Lakhs+ / yr</td><td>Approx. 40–55%</td><td>1 Mar 2027</td></tr>
+604
       <tr class="r m28"><td>Singapore University of Technology and Design (SUTD)</td><td>Singapore, Singapore</td><td>Public</td><td>₹23.4 Lakhs / yr</td><td>Approx. 36%</td><td>2–19 Mar 2027</td></tr>
+605
       <tr class="r m29"><td>Singapore Institute of Technology (SIT)</td><td>Singapore, Singapore</td><td>Public</td><td>₹16.3–25.2 Lakhs / yr</td><td>Approx. 45%</td><td>Mid-Mar 2027</td></tr>
+606
       <tr class="r m30"><td>Singapore University of Social Sciences (SUSS)</td><td>Singapore, Singapore</td><td>Public</td><td>₹14.8–22.2 Lakhs / yr</td><td>Approx. 40–50%</td><td>Mid-Mar 2027</td></tr>
+607
       <tr class="r m31"><td>Singapore Management University (SMU)</td><td>Singapore, Singapore</td><td>Public</td><td>₹19.4 Lakhs / yr</td><td>Approx. 35–49%</td><td>19 Mar 2027</td></tr>
+608
       <tr class="r m32"><td>Indian Institute of Science (IISc Bangalore)</td><td>Bengaluru, India</td><td>Public</td><td>₹1.9–4.8 Lakhs / yr</td><td>Under 1% (highly selective)</td><td>31 Mar 2027</td></tr>
+609
       <tr class="r m33"><td>Indian Institute of Technology Bombay (IIT Bombay)</td><td>Mumbai, India</td><td>Public</td><td>₹3.8–5.7 Lakhs / yr</td><td>Under 1% (extremely competitive)</td><td>Mid-Apr to May 2027</td></tr>
+610
       <tr class="r m34"><td>Indian Institute of Technology Delhi (IIT Delhi)</td><td>New Delhi, India</td><td>Public</td><td>₹3.8–5.7 Lakhs / yr</td><td>Under 1%</td><td>Late Apr 2027</td></tr>
+611
       <tr class="r m35"><td>University of Ottawa</td><td>Ottawa, Canada</td><td>Public</td><td>₹16.8–33.5 Lakhs+ / yr</td><td>Approx. 42%</td><td>1 May 2027</td></tr>
+612
       <tr class="r m36"><td>University of Delhi</td><td>New Delhi, India</td><td>Public</td><td>₹57,000 – ₹2.3 Lakhs / yr</td><td>10–20% (foreign students quota)</td><td>31 May 2027</td></tr>
+613
       <tr class="r m37"><td>BITS Pilani</td><td>Pilani, India</td><td>Private (Deemed)</td><td>₹6.7–8.6 Lakhs / yr</td><td>Approx. 5–10%</td><td>15 Jun 2027</td></tr>
+614
       <tr class="r m38"><td>O.P. Jindal Global University</td><td>Sonipat (NCR Delhi), India</td><td>Private</td><td>₹4.3–8.1 Lakhs / yr</td><td>Approx. 35–50%</td><td>30 Jun 2027</td></tr>
+615
       <tr class="r m39"><td>University of Oxford</td><td>Oxford, UK</td><td>Public</td><td>₹41.5–61.0 Lakhs / yr</td><td>Approx. 14%</td><td>15 Oct 2027 (next round)</td></tr>
+616
       <tr class="r m40"><td>University of Cambridge</td><td>Cambridge, UK</td><td>Public</td><td>₹30.7–55.2 Lakhs / yr</td><td>Approx. 15–18%</td><td>15 Oct 2027 (next round)</td></tr>
+617
     </table></div></div>
+618
 </section>
+619
 
+620
 <!-- DEADLINES -->
+621
 <section id="deadlines">
+622
   <h1>Upcoming Deadlines</h1>
+623
   <p class="mu">All the colleges and scholarships you have saved, in date order.</p>
+624
   <div class="tabs">
+625
     <label><input type="radio" name="t" id="t-a" checked>All</label><label><input type="radio" name="t" id="t-c">Colleges</label><label><input type="radio" name="t" id="t-s">Scholarships</label>
+626
   </div>
+627
   <div class="card empty none" style="text-align:center"><h3>No deadlines to show yet</h3><p class="mu">Save a scholarship or college and its deadline will appear here.</p><a class="btn p" href="#scholarships">Browse scholarships</a> <a class="btn" href="#colleges">Search colleges</a></div>
+628
   <div class="card tw"><table>
+629
     <tr><th>Date</th><th>Type</th><th>Title</th><th>Status</th><th></th></tr>
+630
     <tr class="r c1 cl"><td><b>15 Nov 2026</b></td><td><span class="tag">College</span></td><td>University of British Columbia (UBC)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c1" class="btn s">Remove</label></td></tr>
+631
     <tr class="r s1 sh"><td><b>25 Nov 2026</b></td><td><span class="tag t">Scholarship</span></td><td>UBC International Scholars Program</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s1" class="btn s">Remove</label></td></tr>
+632
     <tr class="r c2 cl"><td><b>30 Nov 2026</b></td><td><span class="tag">College</span></td><td>The University of Melbourne</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c2" class="btn s">Remove</label></td></tr>
+633
     <tr class="r c3 cl"><td><b>Late Nov 2026</b></td><td><span class="tag">College</span></td><td>Monash University</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c3" class="btn s">Remove</label></td></tr>
+634
     <tr class="r c4 cl"><td><b>30 Nov 2026</b></td><td><span class="tag">College</span></td><td>The University of Queensland (UQ)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c4" class="btn s">Remove</label></td></tr>
+635
     <tr class="r c5 cl"><td><b>30 Nov 2026</b></td><td><span class="tag">College</span></td><td>University of California, Berkeley</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c5" class="btn s">Remove</label></td></tr>
+636
     <tr class="r s2 sh"><td><b>30 Nov 2026</b></td><td><span class="tag t">Scholarship</span></td><td>PM-USP Central Sector Scheme of Scholarship (CSSS)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s2" class="btn s">Remove</label></td></tr>
+637
     <tr class="r s3 sh"><td><b>30 Nov 2026</b></td><td><span class="tag t">Scholarship</span></td><td>Melbourne International Undergraduate Scholarship</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s3" class="btn s">Remove</label></td></tr>
+638
     <tr class="r s4 sh"><td><b>1 Dec 2026</b></td><td><span class="tag t">Scholarship</span></td><td>Singapore International Graduate Award (SINGA)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s4" class="btn s">Remove</label></td></tr>
+639
     <tr class="r c6 cl"><td><b>Early Dec 2026 (Cycle 1)</b></td><td><span class="tag">College</span></td><td>FLAME University</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c6" class="btn s">Remove</label></td></tr>
+640
     <tr class="r c7 cl"><td><b>Dec 2026 – Jan 2027</b></td><td><span class="tag">College</span></td><td>The University of Sydney</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c7" class="btn s">Remove</label></td></tr>
+641
     <tr class="r c8 cl"><td><b>15 Dec 2026</b></td><td><span class="tag">College</span></td><td>Australian National University (ANU)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c8" class="btn s">Remove</label></td></tr>
+642
     <tr class="r c9 cl"><td><b>1 Jan 2027</b></td><td><span class="tag">College</span></td><td>Massachusetts Institute of Technology (MIT)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c9" class="btn s">Remove</label></td></tr>
+643
     <tr class="r c10 cl"><td><b>1 Jan 2027</b></td><td><span class="tag">College</span></td><td>Harvard University</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c10" class="btn s">Remove</label></td></tr>
+644
     <tr class="r c11 cl"><td><b>1 Jan 2027</b></td><td><span class="tag">College</span></td><td>Columbia University</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c11" class="btn s">Remove</label></td></tr>
+645
     <tr class="r c12 cl"><td><b>5 Jan 2027</b></td><td><span class="tag">College</span></td><td>Stanford University</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c12" class="btn s">Remove</label></td></tr>
+646
     <tr class="r s5 sh"><td><b>13 Jan 2027</b></td><td><span class="tag t">Scholarship</span></td><td>Warwick Undergraduate Global Excellence Scholarship</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s5" class="btn s">Remove</label></td></tr>
+647
     <tr class="r c13 cl"><td><b>15 Jan 2027</b></td><td><span class="tag">College</span></td><td>University of Toronto</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c13" class="btn s">Remove</label></td></tr>
+648
     <tr class="r c14 cl"><td><b>15 Jan 2027</b></td><td><span class="tag">College</span></td><td>McGill University</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c14" class="btn s">Remove</label></td></tr>
+649
     <tr class="r c15 cl"><td><b>15 Jan 2027</b></td><td><span class="tag">College</span></td><td>McMaster University</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c15" class="btn s">Remove</label></td></tr>
+650
     <tr class="r c16 cl"><td><b>15 Jan 2027</b></td><td><span class="tag">College</span></td><td>University of Waterloo</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c16" class="btn s">Remove</label></td></tr>
+651
     <tr class="r c17 cl"><td><b>15 Jan 2027</b></td><td><span class="tag">College</span></td><td>Western University</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c17" class="btn s">Remove</label></td></tr>
+652
     <tr class="r c18 cl"><td><b>Mid-Jan to mid-Mar 2027</b></td><td><span class="tag">College</span></td><td>Nanyang Technological University (NTU)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c18" class="btn s">Remove</label></td></tr>
+653
     <tr class="r c19 cl"><td><b>29 Jan 2027</b></td><td><span class="tag">College</span></td><td>Imperial College London</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c19" class="btn s">Remove</label></td></tr>
+654
     <tr class="r c20 cl"><td><b>29 Jan 2027</b></td><td><span class="tag">College</span></td><td>University College London (UCL)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c20" class="btn s">Remove</label></td></tr>
+655
     <tr class="r c21 cl"><td><b>29 Jan 2027</b></td><td><span class="tag">College</span></td><td>The University of Edinburgh</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c21" class="btn s">Remove</label></td></tr>
+656
     <tr class="r c22 cl"><td><b>29 Jan 2027</b></td><td><span class="tag">College</span></td><td>London School of Economics (LSE)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c22" class="btn s">Remove</label></td></tr>
+657
     <tr class="r c23 cl"><td><b>Rolling (Term 1: Feb 2027)</b></td><td><span class="tag">College</span></td><td>UNSW Sydney</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c23" class="btn s">Remove</label></td></tr>
+658
     <tr class="r c24 cl"><td><b>1 Feb 2027</b></td><td><span class="tag">College</span></td><td>University of Michigan</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c24" class="btn s">Remove</label></td></tr>
+659
     <tr class="r s6 sh"><td><b>1 Feb 2027</b></td><td><span class="tag t">Scholarship</span></td><td>Harvard University Need-Based Financial Aid (International)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s6" class="btn s">Remove</label></td></tr>
+660
     <tr class="r c25 cl"><td><b>Mid-Feb to mid-Mar 2027</b></td><td><span class="tag">College</span></td><td>National University of Singapore (NUS)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c25" class="btn s">Remove</label></td></tr>
+661
     <tr class="r c26 cl"><td><b>1 Mar 2027</b></td><td><span class="tag">College</span></td><td>University of Alberta</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c26" class="btn s">Remove</label></td></tr>
+662
     <tr class="r c27 cl"><td><b>1 Mar 2027</b></td><td><span class="tag">College</span></td><td>University of Calgary</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c27" class="btn s">Remove</label></td></tr>
+663
     <tr class="r c28 cl"><td><b>2–19 Mar 2027</b></td><td><span class="tag">College</span></td><td>Singapore University of Technology and Design (SUTD)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c28" class="btn s">Remove</label></td></tr>
+664
     <tr class="r c29 cl"><td><b>Mid-Mar 2027</b></td><td><span class="tag">College</span></td><td>Singapore Institute of Technology (SIT)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c29" class="btn s">Remove</label></td></tr>
+665
     <tr class="r c30 cl"><td><b>Mid-Mar 2027</b></td><td><span class="tag">College</span></td><td>Singapore University of Social Sciences (SUSS)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c30" class="btn s">Remove</label></td></tr>
+666
     <tr class="r c31 cl"><td><b>19 Mar 2027</b></td><td><span class="tag">College</span></td><td>Singapore Management University (SMU)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c31" class="btn s">Remove</label></td></tr>
+667
     <tr class="r s7 sh"><td><b>19 Mar 2027</b></td><td><span class="tag t">Scholarship</span></td><td>NUS Science &amp; Technology Undergraduate Scholarship</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s7" class="btn s">Remove</label></td></tr>
+668
     <tr class="r c32 cl"><td><b>31 Mar 2027</b></td><td><span class="tag">College</span></td><td>Indian Institute of Science (IISc Bangalore)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c32" class="btn s">Remove</label></td></tr>
+669
     <tr class="r c33 cl"><td><b>Mid-Apr to May 2027</b></td><td><span class="tag">College</span></td><td>Indian Institute of Technology Bombay (IIT Bombay)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c33" class="btn s">Remove</label></td></tr>
+670
     <tr class="r c34 cl"><td><b>Late Apr 2027</b></td><td><span class="tag">College</span></td><td>Indian Institute of Technology Delhi (IIT Delhi)</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c34" class="btn s">Remove</label></td></tr>
+671
     <tr class="r s8 sh"><td><b>30 Apr 2027</b></td><td><span class="tag t">Scholarship</span></td><td>Australia Awards Scholarships</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s8" class="btn s">Remove</label></td></tr>
+672
     <tr class="r c35 cl"><td><b>1 May 2027</b></td><td><span class="tag">College</span></td><td>University of Ottawa</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c35" class="btn s">Remove</label></td></tr>
+673
     <tr class="r s9 sh"><td><b>Mid-May 2027</b></td><td><span class="tag t">Scholarship</span></td><td>Fulbright-Nehru Master’s Fellowships</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s9" class="btn s">Remove</label></td></tr>
+674
     <tr class="r c36 cl"><td><b>31 May 2027</b></td><td><span class="tag">College</span></td><td>University of Delhi</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c36" class="btn s">Remove</label></td></tr>
+675
     <tr class="r c37 cl"><td><b>15 Jun 2027</b></td><td><span class="tag">College</span></td><td>BITS Pilani</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c37" class="btn s">Remove</label></td></tr>
+676
     <tr class="r c38 cl"><td><b>30 Jun 2027</b></td><td><span class="tag">College</span></td><td>O.P. Jindal Global University</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c38" class="btn s">Remove</label></td></tr>
+677
     <tr class="r s10 sh"><td><b>Closed (next: Aug 2027)</b></td><td><span class="tag t">Scholarship</span></td><td>Reliance Foundation Undergraduate Scholarship</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s10" class="btn s">Remove</label></td></tr>
+678
     <tr class="r s11 sh"><td><b>Closed (next: Aug 2027)</b></td><td><span class="tag t">Scholarship</span></td><td>Chevening Scholarships</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s11" class="btn s">Remove</label></td></tr>
+679
     <tr class="r c39 cl"><td><b>15 Oct 2027 (next round)</b></td><td><span class="tag">College</span></td><td>University of Oxford</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c39" class="btn s">Remove</label></td></tr>
+680
     <tr class="r c40 cl"><td><b>15 Oct 2027 (next round)</b></td><td><span class="tag">College</span></td><td>University of Cambridge</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="c40" class="btn s">Remove</label></td></tr>
+681
     <tr class="r s12 sh"><td><b>Closed (next annual cycle)</b></td><td><span class="tag t">Scholarship</span></td><td>Lester B. Pearson International Student Scholarship</td><td><select><option>Saved</option><option value="applied">Applied</option></select></td><td><label for="s12" class="btn s">Remove</label></td></tr>
+682
   </table></div>
+683
 </section>
+684
 
+685
 <!-- PROFILE -->
+686
 <section id="profile">
+687
   <h1>My Profile</h1>
+688
   <p class="mu">Fill this in once. Your interests and financial support choice are used for scholarship matching.</p>
+689
   <div class="card">
+690
     <div class="g">
+691
       <div><label class="lab" for="pn">First name</label><input class="fi" type="text" id="pn" maxlength="30" autocomplete="off"></div>
+692
       <div><label class="lab" for="py">IB year</label><select class="fi" id="py"><option value="">Select…</option><option>DP1</option><option>DP2</option><option>CP1</option><option>CP2</option><option>Other</option></select></div>
+693
       <div><label class="lab" for="pp">Predicted IB points (optional, out of 45)</label><input class="fi" type="number" id="pp" min="0" max="45"></div>
+694
       <div><span class="lab">Financial support</span><div class="pills" style="margin:0"><label><input type="checkbox" id="p-need">I need financial support to study</label></div></div>
+695
     </div>
+696
     <span class="lab" style="margin-top:1rem">Fields that interest me</span>
+697
     <div class="pills"><label><input type="checkbox" class="pf" id="p-stem">STEM</label><label><input type="checkbox" class="pf" id="p-bus">Business</label><label><input type="checkbox" class="pf" id="p-arts">Arts &amp; Design</label><label><input type="checkbox" class="pf" id="p-health">Health</label><label><input type="checkbox" class="pf" id="p-soc">Social Sciences</label><label><input type="checkbox" class="pf" id="p-edu">Education</label></div>
+698
     <div style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn p" href="#scholarships">See scholarships</a></div>
+699
     <p class="mu sm" style="margin-top:.75rem">In this prototype only your interests and financial support choice change what you see. Your name, IB year and points are not saved.</p>
+700
   </div>
+701
 </section>
+702
 
+703
 </main>
+704
 </div>
+705
 </body>
+706
 </html>
+707
